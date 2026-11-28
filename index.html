@@ -8,10 +8,19 @@
 <!-- PREVIEW ONLY: stand-ins for Netra's tokens and dark-mode switch, so story.html renders outside netra.news. -->
 <link rel="stylesheet" href="preview-tokens.css">
 <script src="preview-theme.js"></script>
-<style>body{margin:0;background:var(--surface-page)}</style>
+<style>
+body{margin:0;background:var(--surface-page)}
+/* Placeholders for netra.news's own header and footer, which stay as they are on the site. Preview only. */
+.site-bar{font:600 13px/1.4 var(--font-caption);letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);background:var(--surface-sunken);padding:28px 20px;text-align:center}
+.site-bar.foot{padding:56px 20px}
+</style>
 </head>
 <body>
+<div class="site-bar">Netra News site header stays here</div>
+<!-- STORY START: story.html is loaded here, exactly as it will sit between the header and footer on netra.news -->
 <div id="story-root"></div>
+<!-- STORY END -->
+<div class="site-bar foot">Netra News site footer stays here</div>
 <script>
 // Loads story.html (the file that goes on netra.news) so this preview always shows the current version.
 fetch('story.html').then(function(r){return r.text()}).then(function(html){

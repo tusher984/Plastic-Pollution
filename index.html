@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small packets, big burden</title>
+<meta name="description" content="Where Bangladesh's mini-packs go after use, and who pays for them">
+<!-- PREVIEW ONLY: stand-ins for Netra's tokens and dark-mode switch, so story.html renders outside netra.news. -->
+<link rel="stylesheet" href="preview-tokens.css">
+<script src="preview-theme.js"></script>
+<style>body{margin:0;background:var(--surface-page)}</style>
+</head>
+<body>
+<div id="story-root"></div>
+<script>
+// Loads story.html (the file that goes on netra.news) so this preview always shows the current version.
+fetch('story.html').then(function(r){return r.text()}).then(function(html){
+  var root=document.getElementById('story-root');
+  root.innerHTML=html;
+  root.querySelectorAll('script').forEach(function(old){var s=document.createElement('script');s.textContent=old.textContent;old.replaceWith(s)});
+});
+</script>
+</body>
+</html>

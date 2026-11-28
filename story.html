@@ -1,19 +1,21 @@
 <!--
-  SMALL PACKETS, BIG BURDEN: story body for netra.news (Ghost)
-  Paste this whole file into ONE HTML card in the post editor. It becomes a direct child of
-  section.gh-content.gh-canvas and spans the full grid, like other Netra interactive pieces.
+  SMALL PACKETS, BIG BURDEN: story page for netra.news
+  Paste everything in this file between the site header and footer (on Ghost, into ONE HTML card).
 
-  Set in Ghost's post fields, not here (the theme draws them above the card):
-    Title:          Small packets, big burden
-    Excerpt:        Where Bangladesh's mini-packs go after use, and who pays for them
-    Feature image:  img/drain-worker.jpg
-    Image alt:      A drain cleaner reaches out of a narrow drain choked with packets and plastic waste
-    Image caption:  Photo: Md. Al Amin Tusher
+  The story opens with its own full-screen lead photo, with the headline, standfirst and byline set on it
+  (between HERO START and HERO END). So the page should NOT also print a title or feature image above it:
+  use the template Netra's interactive pieces use (no title, no feature image), or leave the feature image
+  empty and hide the title. If that is not possible, delete the HERO block and set the title, excerpt and
+  feature image (img/drain-worker.jpg, caption "Photo: Md. Al Amin Tusher") in the post fields instead.
 
-  - Everything is scoped under #sb-story (ids prefixed sb-), so the header, footer and the rest of
-    the site are untouched, and theme rules that target .gh-content cannot restyle the story.
+  Post fields for search and social cards:
+    Title:    Small packets, big burden
+    Excerpt:  Where Bangladesh's mini-packs go after use, and who pays for them
+
+  - Everything is scoped under #sb-story (ids prefixed sb-), so the header, footer and the rest of the
+    site are untouched, and theme rules that target .gh-content cannot restyle the story.
   - Colours, surfaces, text and fonts use the theme's own tokens. Dark mode follows html.dark-mode.
-  - Prose sits on the theme's main column (min(650px, 100% - 8vw)); charts and photo rows run wider.
+  - Prose sits on the theme's main column; charts and photo rows run wider.
   - Images: upload img/ and replace every "img/" below with the uploaded folder's URL.
 -->
 <style>/* Story styles. Uses only Netra's existing tokens (colour, surfaces, text, fonts); defines none.
@@ -36,12 +38,13 @@
 #sb-story img{max-width:100%;display:block}
 #sb-story h1,#sb-story h2,#sb-story h3,#sb-story .lab,#sb-story button,#sb-story .fig-num{font-family:var(--font-heading)}
 #sb-story p{margin:0 0 1.1em}
-#sb-story .sb-hero{background:var(--accent-fill);color:var(--on-accent)}
-#sb-story .sb-hero .pic{position:relative;height:min(58svh,560px);min-height:260px}
+#sb-story .sb-hero{position:relative;background:var(--accent-fill);color:var(--on-accent)}
+#sb-story .sb-hero .pic{position:relative;height:min(100svh,920px);min-height:520px}
 #sb-story .sb-hero .pic img{width:100%;height:100%;object-fit:cover;object-position:60% 18%}
-#sb-story .sb-hero .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,transparent,var(--accent-fill))}
+@media(max-width:700px){#sb-story .sb-hero .pic img{object-position:66% 30%}}
+#sb-story .sb-hero .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:72%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.82))}
 #sb-story .sb-hero .credit{position:absolute;right:max(5vw,16px);top:14px;z-index:1;font:500 13px var(--font-heading);color:var(--on-accent);opacity:.85}
-#sb-story .sb-hero .in{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,30px) max(5vw,16px) clamp(32px,5vw,56px)}
+#sb-story .sb-hero .in{position:absolute;left:0;right:0;bottom:0;z-index:1;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) clamp(32px,6vh,64px)}
 #sb-story .sb-hero h1{font-weight:900;text-transform:uppercase;font-size:clamp(44px,8.4vw,104px);line-height:.95;margin:0 0 20px;text-wrap:balance;color:var(--on-accent)}
 #sb-story .sb-hero h1 span{display:block}
 #sb-story .sb-hero .stand{font-size:clamp(19px,2.1vw,23px);line-height:1.45;max-width:36em;margin:0 0 16px}
@@ -183,6 +186,16 @@
 </style>
 <div class="sb" id="sb-story">
 
+<!-- HERO START: full-screen lead photo with the headline, standfirst and byline set on it. Keep it when the page shows no title or feature image of its own; remove from here to HERO END if the template already shows them. -->
+<header class="sb-hero">
+<div class="pic"><img src="img/drain-worker.jpg" alt="A drain cleaner reaches out of a narrow drain choked with packets and plastic waste"><span class="credit">Photo: Md. Al Amin Tusher</span></div>
+<div class="in">
+<h1><span>Small packets,</span><span>big burden</span></h1>
+<p class="stand">Where Bangladesh's mini-packs go after use, and who pays for them</p>
+<p class="by">By Md. Al Amin Tusher</p>
+</div>
+</header>
+<!-- HERO END -->
 
 
 <main>

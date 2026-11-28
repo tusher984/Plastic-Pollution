@@ -1,9 +1,14 @@
-# Small packets, big burden: files for netra.news
+# Small packets, big burden
 
-1. In Ghost, create the post and set the title, excerpt and feature image (with alt and caption) listed at the top of `story.html`.
-2. Upload the `img/` folder, then replace `img/` in `story.html` with the uploaded folder's URL.
-3. Paste the whole of `story.html` into a single HTML card. Nothing else goes in the post body.
+Where Bangladesh's mini-packs go after use, and who pays for them. Reporting and photos: Md. Al Amin Tusher, Netra News.
 
-`preview.html`, `preview-tokens.css` and `preview-theme.js` are for local preview only. Do not upload them.
+Live preview: https://tusher984.github.io/Plastic-Pollution/
 
-Tested against a saved copy of netra.news (The mosaic of a landslide): the story spans the full width, prose lines up with the theme's article column, every element computes the same as on the standalone page in light and dark mode, and nothing in the site header or footer changes.
+## Files
+
+- `story.html`: the story page that goes on netra.news. Paste it between the site header and footer (on Ghost, into one HTML card). Instructions are at the top of the file.
+- `img/`: photos. Upload them to netra.news, then replace `img/` in story.html with the uploaded folder's URL.
+- `index.html` and `preview.html`: the live preview. They load `story.html`, so the preview always shows the current version. Not for netra.news.
+- `preview-tokens.css`, `preview-theme.js`: stand-ins for Netra's design tokens and dark-mode switch, used only by the preview.
+
+The story opens with a full-screen photo with the headline set on it, so the page template should not print its own title or feature image above it.

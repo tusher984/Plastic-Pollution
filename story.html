@@ -28,6 +28,7 @@
 .gh-content>#sb-story .col{max-width:min(650px,100% - 8vw);padding:0}
 /* On netra.news the masthead floats over the top of the page; start the lead photo below it, as Netra's own interactive pieces do (same offset as the theme's .scrolly rule). */
 .gh-content>#sb-story .sb-hero{margin-top:max(var(--ntr-head-height, 80px),clamp(44px,6vh,60px))}
+.gh-content>#sb-story .sb-hero .pic{height:min(calc(100svh - max(var(--ntr-head-height, 80px),clamp(44px,6vh,60px))),920px)}
 /* Resets for defaults the netra.news theme restyles (figcaption, lists, heading tracking, form controls). Kept first so the story's own rules below override them. */
 #sb-story h1,#sb-story h2,#sb-story h3{letter-spacing:normal}
 #sb-story figcaption{padding:0;text-align:start}
@@ -44,8 +45,10 @@
 #sb-story .sb-hero .pic{position:relative;height:min(100svh,920px);min-height:520px}
 #sb-story .sb-hero .pic img{width:100%;height:100%;object-fit:cover;object-position:60% 18%}
 @media(max-width:700px){#sb-story .sb-hero .pic img{object-position:66% 30%}}
+/* Top of the photo fades in from the page colour, so it eases out of the header bar above it. */
+#sb-story .sb-hero .pic::before{content:"";position:absolute;inset:0 0 auto 0;z-index:1;height:clamp(48px,9%,88px);background:linear-gradient(180deg,var(--surface-page) 0%,color-mix(in srgb,var(--surface-page) 74%,transparent) 19%,color-mix(in srgb,var(--surface-page) 54%,transparent) 34%,color-mix(in srgb,var(--surface-page) 34%,transparent) 50%,color-mix(in srgb,var(--surface-page) 18%,transparent) 66%,color-mix(in srgb,var(--surface-page) 7%,transparent) 82%,transparent 100%);pointer-events:none}
 #sb-story .sb-hero .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:72%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.82))}
-#sb-story .sb-hero .credit{position:absolute;right:max(5vw,16px);top:14px;z-index:1;font:500 13px var(--font-heading);color:var(--on-accent);opacity:.85}
+#sb-story .sb-hero .credit{position:absolute;right:max(5vw,16px);bottom:12px;z-index:1;font:500 13px var(--font-heading);color:var(--on-accent);opacity:.85}
 #sb-story .sb-hero .in{position:absolute;left:0;right:0;bottom:0;z-index:1;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) clamp(32px,6vh,64px)}
 #sb-story .sb-hero h1{font-weight:900;text-transform:uppercase;font-size:clamp(44px,8.4vw,104px);line-height:.95;margin:0 0 20px;text-wrap:balance;color:var(--on-accent)}
 #sb-story .sb-hero h1 span{display:block}

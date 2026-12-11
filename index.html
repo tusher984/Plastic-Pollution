@@ -589,41 +589,57 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 #cs-story .sy-op .sy-steps{padding:35vh 0 45vh}
 #cs-story .sy-op .sy-step{min-height:60vh}
 #cs-story .sy-h2{font:800 clamp(28px,4vw,40px)/1.1 var(--font-heading);color:var(--text-strong,#141414);margin:0 0 16px;letter-spacing:-.01em}
+
+#cs-story .sy-intro .sy-img{transition:none;will-change:opacity}
+#cs-story .sy-intro .sy-img[data-i="0"]{object-position:48% 35%}
+#cs-story .sy-hshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 65%,rgba(0,0,0,.85))}
+#cs-story .sy-intro .sy-track{opacity:0;transition:opacity .2s linear}
+#cs-story .sy-intro .sy-steps{padding-top:0}
+#cs-story .sy-hero{min-height:100vh;min-height:100svh;align-items:flex-end;padding-bottom:clamp(40px,8vh,80px)}
+#cs-story .sy-hero .in{max-width:1240px;width:100%;margin:0 auto;color:#fff}
+#cs-story .sy-hero h1{font-weight:900;text-transform:uppercase;font-size:clamp(44px,8.4vw,104px);line-height:.95;margin:0 0 20px;text-wrap:balance;color:#fff}
+#cs-story .sy-hero h1 span{display:block}
+#cs-story .sy-hero .stand{font-size:clamp(19px,2.1vw,23px);line-height:1.45;max-width:36em;margin:0 0 16px;color:#fff}
+#cs-story .sy-hero .by{font:600 15px var(--font-heading);opacity:.85;margin:0;color:#fff}
+#cs-story .sy-hero .in{position:relative}
+#cs-story .sy-hero .in::after{content:"";position:absolute;left:50%;bottom:calc(16px - clamp(40px,8vh,80px));width:2px;height:28px;background:rgba(255,255,255,.7);animation:syhint 1.8s ease-in-out infinite}
+#cs-story .sy-hero{position:relative}
+@keyframes syhint{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(8px);opacity:1}}
+.gh-content>#cs-story .sy-intro{margin-top:max(var(--ntr-head-height, 80px),clamp(44px,6vh,60px))}
+.gh-content>#cs-story .sy-stick{top:max(var(--ntr-head-height, 80px),clamp(44px,6vh,60px));height:calc(100svh - max(var(--ntr-head-height, 80px),clamp(44px,6vh,60px)))}
+.gh-content>#cs-story .sy-hero{min-height:calc(100svh - max(var(--ntr-head-height, 80px),clamp(44px,6vh,60px)))}
+@media (min-width:900px){#cs-story .sy-hero{padding-left:max(5vw,16px)}}
+@media (prefers-reduced-motion:reduce){#cs-story .sy-hero .in::after{animation:none}}
 </style>
 <div class="cs sb" id="cs-story">
 
-<!-- HERO START: lead block with the headline, standfirst and byline. The lead photo is img/drain-worker.jpg; upload the img folder with the page and point src at it. -->
-<header class="cs-hero">
-<div class="pic"><img src="img/drain-worker.jpg" alt="A drain cleaner reaches out of a narrow drain choked with packets and plastic waste"><span class="credit">Photo: Md. Al Amin Tusher</span></div>
-<div class="in">
+
+
+<main>
+<section class="sy sy-intro" aria-label="The journey of a mini-packet">
+<div class="sy-stick"><div class="sy-bg"><img src="img/drain-worker.jpg" alt="A drain cleaner reaches out of a narrow drain choked with packets and plastic waste" class="sy-img on" data-i="0" loading="eager" fetchpriority="high" decoding="async"><img src="img/dump-hens.jpg" alt="" class="sy-img" data-i="1" loading="eager" decoding="async"><img src="img/women-sorting.jpg" alt="" class="sy-img" data-i="2" loading="eager" decoding="async"><img src="img/hands-sorting.jpg" alt="" class="sy-img" data-i="3" loading="eager" decoding="async"><img src="img/drain-splash.jpg" alt="" class="sy-img" data-i="4" loading="eager" decoding="async"><img src="img/drain-sachets.jpg" alt="" class="sy-img" data-i="5" loading="eager" decoding="async"><img src="img/riverbank.jpg" alt="" class="sy-img" data-i="6" loading="eager" decoding="async"><div class="sy-shade"></div><div class="sy-hshade"></div></div><ol class="sy-track"><li data-i="1"><span>Streets</span></li><li data-i="2"><span>Sorting yard, Buriganga</span></li><li data-i="3"><span>Rejected</span></li><li data-i="4"><span>Drains</span></li><li data-i="5"><span>Little value</span></li><li data-i="6"><span>Everyone pays</span></li></ol><p class="sy-credit">Photos: Md. Al Amin Tusher</p></div>
+<div class="sy-steps">
+<div class="sy-step sy-hero" data-i="0"><div class="in">
 <h1><span>The weight of</span><span>mini-packets</span></h1>
 <p class="stand">Where Bangladesh's mini-packs go after use, and who pays for them</p>
 <p class="by">By Md. Al Amin Tusher | 15 December 2026</p>
-</div>
-</header>
-<!-- HERO END -->
-
-<main>
-<section class="sy" aria-label="The journey of a mini-packet">
-<div class="sy-stick"><div class="sy-bg"><img src="img/dump-hens.jpg" alt="" class="sy-img on" data-i="0" loading="eager" decoding="async"><img src="img/women-sorting.jpg" alt="" class="sy-img" data-i="1" loading="eager" decoding="async"><img src="img/hands-sorting.jpg" alt="" class="sy-img" data-i="2" loading="eager" decoding="async"><img src="img/drain-splash.jpg" alt="" class="sy-img" data-i="3" loading="eager" decoding="async"><img src="img/drain-sachets.jpg" alt="" class="sy-img" data-i="4" loading="eager" decoding="async"><img src="img/riverbank.jpg" alt="" class="sy-img" data-i="5" loading="eager" decoding="async"><div class="sy-shade"></div></div><ol class="sy-track"><li class="on cur" data-i="0"><span>Streets</span></li><li class="" data-i="1"><span>Sorting yard, Buriganga</span></li><li class="" data-i="2"><span>Rejected</span></li><li class="" data-i="3"><span>Drains</span></li><li class="" data-i="4"><span>Little value</span></li><li class="" data-i="5"><span>Everyone pays</span></li></ol><p class="sy-credit">Photos: Md. Al Amin Tusher</p></div>
-<div class="sy-steps">
-<div class="sy-step" data-i="0"><div class="sy-card"><p class="sy-kicker">1 · Streets</p><p class="sy-lab">Collectors rarely pick up mini-packets, because scrap shops are unwilling to buy them.</p><p>Before plastic waste reaches the sorting yards along the Buriganga river, it passes through several hands. Asma Begum, her son Imon and Mubarak collect plastic from Dhaka's streets and sell it to scrap shops. But they rarely collect mini-packets, that’s because scrap shops are unwilling to buy them.</p>
+</div></div>
+<div class="sy-step" data-i="1"><div class="sy-card"><p class="sy-kicker">1 · Streets</p><p class="sy-lab">Collectors rarely pick up mini-packets, because scrap shops are unwilling to buy them.</p><p>Before plastic waste reaches the sorting yards along the Buriganga river, it passes through several hands. Asma Begum, her son Imon and Mubarak collect plastic from Dhaka's streets and sell it to scrap shops. But they rarely collect mini-packets, that’s because scrap shops are unwilling to buy them.</p>
 <p>Mubarak — who has worked in the trade for 12 years, currently stationed in Banani — says separating sachets requires considerably more effort. Asma — who has worked as a collector for over two decades, currently stationed in Rampura — says the volume has doubled in recent years. “Before, there wasn’t all this much of it,” she told Netra News.</p></div></div>
-<div class="sy-step" data-i="1"><div class="sy-card"><p class="sy-kicker">2 · Sorting yard, Buriganga</p><p class="sy-lab">Bottles are easy to clean. Small packets must be washed, cut and dried by hand.</p><p>Plastic accepted by scrap shops is transported to informal sorting yards such as the one near Sharighat along the Buriganga river. “A bottle is easy to clean. But small packets often have dirt inside. You have to wash them, cut them, then dry them,” said Rahima Begum (40), who handles 8–10 kilograms of plastic packaging daily, earning Tk 7,000–9,000 a month. Cutting the packets sometimes wounds her hands.</p>
+<div class="sy-step" data-i="2"><div class="sy-card"><p class="sy-kicker">2 · Sorting yard, Buriganga</p><p class="sy-lab">Bottles are easy to clean. Small packets must be washed, cut and dried by hand.</p><p>Plastic accepted by scrap shops is transported to informal sorting yards such as the one near Sharighat along the Buriganga river. “A bottle is easy to clean. But small packets often have dirt inside. You have to wash them, cut them, then dry them,” said Rahima Begum (40), who handles 8–10 kilograms of plastic packaging daily, earning Tk 7,000–9,000 a month. Cutting the packets sometimes wounds her hands.</p>
 <p>Women at these yards often work without safety equipment, pulling apart thin wrappers by hand. Trash is separated into categories, including bottle caps, labels, packets and bottle bodies. The materials are cut, washed and dried before being sent to factories.</p></div></div>
-<div class="sy-step" data-i="2"><div class="sy-card"><p class="sy-kicker">3 · Rejected</p><p class="sy-lab">Packets with a different kind of inner layer are not taken.</p><p>“We cannot put all the packets together; some have a different kind of layer inside; those are not taken [by the scrap shop and factories],” said Shiuli Akter (35), another worker.</p></div></div>
-<div class="sy-step" data-i="3"><div class="sy-card"><p class="sy-kicker">4 · Drains</p><p class="sy-lab">Packets nobody collects end up in drains, and sanitation workers climb into manholes to clear them.</p><p>Many packets never reach these yards. Those considered too difficult or unprofitable to collect remain mixed with rubbish, sometimes ending up in drains and sewers. Sanitation workers such as Billal Hosen and Abu Bakar Siddique must climb into blocked manholes to remove accumulated waste.</p>
+<div class="sy-step" data-i="3"><div class="sy-card"><p class="sy-kicker">3 · Rejected</p><p class="sy-lab">Packets with a different kind of inner layer are not taken.</p><p>“We cannot put all the packets together; some have a different kind of layer inside; those are not taken [by the scrap shop and factories],” said Shiuli Akter (35), another worker.</p></div></div>
+<div class="sy-step" data-i="4"><div class="sy-card"><p class="sy-kicker">4 · Drains</p><p class="sy-lab">Packets nobody collects end up in drains, and sanitation workers climb into manholes to clear them.</p><p>Many packets never reach these yards. Those considered too difficult or unprofitable to collect remain mixed with rubbish, sometimes ending up in drains and sewers. Sanitation workers such as Billal Hosen and Abu Bakar Siddique must climb into blocked manholes to remove accumulated waste.</p>
 <p>“Lots of waste, so much waste comes up,” Billal said.</p></div></div>
-<div class="sy-step" data-i="4"><div class="sy-card"><p class="sy-kicker">5 · Little value</p><p class="sy-lab">Plastic pulled from drains is mixed with mud and stagnant water, so it is worth little.</p><p>Plastic recovered from drains has little value because it is often mixed with mud and stagnant water. Both men, who arrived in Dhaka more than two decades ago, say the volume of waste and the work required to clear it have increased considerably.</p></div></div>
-<div class="sy-step" data-i="5"><div class="sy-card"><p class="sy-kicker">6 · Everyone pays</p><p class="sy-lab">The burden falls on collectors, sanitation workers, city corporations and the public.</p><p>Bangladesh's waste management system relies heavily on informal labour. In the <a href="https://epi.yale.edu/epi-results/2022/country/bgd" target="_blank" rel="noopener">2022 Environmental Performance Index</a>, prepared by researchers at Yale and Columbia universities, the country ranked 160th out of 180 in waste management. An <a href="https://esdo.org/plastic-sachet-small-packets-with-huge-environmental-destruction" target="_blank" rel="noopener">ESDO study</a> published in July 2022 estimated that Bangladesh generates about 192,000 tonnes of plastic sachet waste annually.</p>
+<div class="sy-step" data-i="5"><div class="sy-card"><p class="sy-kicker">5 · Little value</p><p class="sy-lab">Plastic pulled from drains is mixed with mud and stagnant water, so it is worth little.</p><p>Plastic recovered from drains has little value because it is often mixed with mud and stagnant water. Both men, who arrived in Dhaka more than two decades ago, say the volume of waste and the work required to clear it have increased considerably.</p></div></div>
+<div class="sy-step" data-i="6"><div class="sy-card"><p class="sy-kicker">6 · Everyone pays</p><p class="sy-lab">The burden falls on collectors, sanitation workers, city corporations and the public.</p><p>Bangladesh's waste management system relies heavily on informal labour. In the <a href="https://epi.yale.edu/epi-results/2022/country/bgd" target="_blank" rel="noopener">2022 Environmental Performance Index</a>, prepared by researchers at Yale and Columbia universities, the country ranked 160th out of 180 in waste management. An <a href="https://esdo.org/plastic-sachet-small-packets-with-huge-environmental-destruction" target="_blank" rel="noopener">ESDO study</a> published in July 2022 estimated that Bangladesh generates about 192,000 tonnes of plastic sachet waste annually.</p>
 <p>A 2025 guide by the German-Bangladeshi <a href="https://www.isoe.de/en/publication/money4plasticwaste-advancing-waste-collection-in-bangladesh-implementation-guide-2" target="_blank" rel="noopener">SCIP Plastics research project</a> warns that uncollected, low-value plastic contributes to drain blockages, waterlogging, mosquito breeding and dengue outbreaks. The burden of discarded mini-packets therefore falls not only on waste collectors but also on sanitation workers, city corporations and the public.</p></div></div>
 </div>
 <script>
-(function(){var root=document.currentScript.closest('.sy'),imgs=root.querySelectorAll('.sy-img'),dots=root.querySelectorAll('.sy-track li'),steps=root.querySelectorAll('.sy-step');
-function on(i){imgs.forEach(function(m){m.classList.toggle('on',+m.dataset.i===i)});dots.forEach(function(d){d.classList.toggle('on',+d.dataset.i<=i);d.classList.toggle('cur',+d.dataset.i===i)})}
-if(!('IntersectionObserver' in window))return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
-steps.forEach(function(s){io.observe(s)});on(0)})();
+(function(){var root=document.currentScript.closest('.sy'),imgs=[].slice.call(root.querySelectorAll('.sy-img')),steps=[].slice.call(root.querySelectorAll('.sy-step')),dots=[].slice.call(root.querySelectorAll('.sy-track li')),tr=root.querySelector('.sy-track'),hs=root.querySelector('.sy-hshade'),hi=root.querySelector('.sy-hero .in'),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,t=0;
+function upd(){t=0;var vh=innerHeight,cur=0,p1=0;for(var i=1;i<imgs.length;i++){var c=steps[i]&&steps[i].querySelector('.sy-card');if(!c)continue;var p=(vh*.95-c.getBoundingClientRect().top)/(vh*.6);p=p<0?0:p>1?1:p;p=p*p*(3-2*p);imgs[i].style.opacity=p;if(!rm)imgs[i].style.transform='scale('+(1.05-.05*p).toFixed(4)+')';if(i==1)p1=p;if(p>.5)cur=i}
+if(tr)tr.style.opacity=Math.max(0,(p1-.6)/.4);if(hi)hi.style.opacity=Math.max(0,1-p1*1.8);if(hs)hs.style.opacity=1-p1;dots.forEach(function(d){var k=+d.dataset.i;d.classList.toggle('on',k<=cur&&cur>0);d.classList.toggle('cur',k===cur)})}
+function q(){if(!t){t=1;requestAnimationFrame(upd)}}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);upd()})();
 </script>
 </section>
 <div class="col" style="margin-top:28px">
@@ -656,8 +672,11 @@ dots.forEach(function(d){d.r.style.transition='none'});place('f');requestAnimati
 </div>
 <div class="wide gal-wrap">
 <div class="gal" tabindex="0" aria-label="Photos from the Sundarbans">
+<figure><img src="img/DSC06949.jpg" alt="A blue plastic jerrican floating among mangrove breathing roots"><figcaption>A plastic jerrican floating among mangrove breathing roots in the Sundarbans. Photo: Md. Al Amin Tusher</figcaption></figure>
+<figure><img src="img/DSC06706.jpg" alt="A cosmetic cream tube on mud"><figcaption>A cosmetic cream tube on the mud near Karamjal. Photo: Md. Al Amin Tusher</figcaption></figure>
 <figure><img src="img/DSC06643.jpg" alt="A pink sandal among roots and leaves"><figcaption>A pink sandal caught among roots and fallen leaves. Photo: Md. Al Amin Tusher</figcaption></figure>
 <figure><img src="img/DSC06705.jpg" alt="A green plastic bottle on a forest floor"><figcaption>A plastic bottle on the forest floor. Photo: Md. Al Amin Tusher</figcaption></figure>
+<figure><img src="img/DSC06924.jpg" alt="A plastic bottle and waste on mud between mangrove plants"><figcaption>Bottles and plastic pieces left by the tide on the mud. Photo: Md. Al Amin Tusher</figcaption></figure>
 </div>
 <div class="gal-nav"><button type="button" class="prev" aria-label="Previous photo">&larr;</button><button type="button" class="next" aria-label="Next photo">&rarr;</button></div>
 </div>
@@ -803,11 +822,12 @@ $('sb-ecH').addEventListener('input',earn);race(115);earn()})();
 <p>“The challenge is that not every plastic product can be recycled,” he says. “People think every plastic can be recycled if we want to, but in practice that is expensive.”</p>
 </div>
 <div class="col"><div class="qc"><p class="qc-q">Because its recycling value is low, no collection system has grown up around it.</p><p class="qc-by">Fahim Uddin Shuvo<span>Founder and managing director, Garbageman</span></p></div></div>
-<section class="chap sy sy-op" id="sb-companies" aria-label="What companies say">
-<div class="sy-stick"><div class="sy-bg"><img src="img/DSC06706.jpg" alt="" class="sy-img on" loading="lazy" decoding="async"><div class="sy-shade"></div></div><p class="sy-credit">Photo: Md. Al Amin Tusher</p></div>
-<div class="sy-steps"><div class="sy-step"><div class="sy-card"><h2 class="sy-h2">What companies say</h2><p>Unilever Bangladesh says the growing popularity of mini-packs reflects consumers' purchasing power rather than manufacturers' efforts to promote smaller packaging.</p></div></div></div>
-</section>
+<section class="chap" id="sb-companies">
 <div class="col">
+<div class="chap-head"><h2>What companies say</h2></div>
+</div>
+<div class="col">
+<p>Unilever Bangladesh says the growing popularity of mini-packs reflects consumers' purchasing power rather than manufacturers' efforts to promote smaller packaging.</p>
 <p>“Their number is rising because it depends on people's buying power. As a company, there is no push from us to increase it,” Faysal says. “We always want the bigger packs to sell. Commercially or environmentally, both ways, that is better.”</p>
 <p>PRAN-RFL Group, the country's largest plastic manufacturer, said in 2021 that it collected about 30,000 tonnes of used plastic annually through 10 collection centres. However, its reported categories did not include multilayer packaging.</p>
 <p>PRAN Group managing director Eleash Mridha told Netra News that the company currently collects and recycles “less than 10%” of the flexible plastic packaging used in its mini-packs. Collection takes place through informal waste collectors, known as tokai, company drives and NGO partnerships. A recycling plant intended to support its EPR obligations is under construction and expected to become operational within a year, he said.</p>
@@ -823,11 +843,13 @@ $('sb-ecH').addEventListener('input',earn);race(115);earn()})();
 <p>Nestlé Bangladesh did not respond to Netra News's questions about its mini-packs and EPR by publication.</p>
 <p>The problem is global. An estimated 855 billion sachets and sticks were produced worldwide in 2018, but only 10 percent were collected and recycled, according to <a href="https://doi.org/10.1016/j.scitotenv.2024.171022" target="_blank" rel="noopener">a 2024 study in Science of the Total Environment</a>.</p>
 </div>
-<section class="chap sy sy-op" id="sb-climate" aria-label="The climate cost begins at the factory">
-<div class="sy-stick"><div class="sy-bg"><img src="img/DSC06949.jpg" alt="" class="sy-img on" loading="lazy" decoding="async"><div class="sy-shade"></div></div><p class="sy-credit">Photo: Md. Al Amin Tusher</p></div>
-<div class="sy-steps"><div class="sy-step"><div class="sy-card"><h2 class="sy-h2">The climate cost begins at the factory</h2><p>The environmental cost of a mini-pack begins long before it reaches a consumer or a bin. The OECD's <a href="https://doi.org/10.1787/de747aef-en" target="_blank" rel="noopener">Global Plastics Outlook</a>, published in February 2022, estimated that plastics generated 1.8 billion tonnes of greenhouse gas emissions worldwide in 2019, accounting for 3.4 percent of global emissions. About 90 percent came from producing plastic and converting it into products.</p></div></div></div>
 </section>
+<section class="chap" id="sb-climate">
 <div class="col">
+<div class="chap-head"><h2>The climate cost begins at the factory</h2></div>
+</div>
+<div class="col">
+<p>The environmental cost of a mini-pack begins long before it reaches a consumer or a bin. The OECD's <a href="https://doi.org/10.1787/de747aef-en" target="_blank" rel="noopener">Global Plastics Outlook</a>, published in February 2022, estimated that plastics generated 1.8 billion tonnes of greenhouse gas emissions worldwide in 2019, accounting for 3.4 percent of global emissions. About 90 percent came from producing plastic and converting it into products.</p>
 <p>Collecting discarded packets cannot undo manufacturing emissions. Burning them is no solution either. <a href="https://doi.org/10.1016/j.procir.2024.12.007" target="_blank" rel="noopener">A 2025 study from the Philippines</a> found that burning collected waste in cement kilns had the highest climate impact among the three waste-management options examined.</p>
 </div>
 <div class="wide"><figure class="chart">
@@ -843,12 +865,14 @@ $('sb-ecH').addEventListener('input',earn);race(115);earn()})();
 <p>There are no available estimates of greenhouse gas emissions specifically from sachets in Bangladesh. But plastic consumption is growing despite the country's 2002 ban on polythene shopping bags. <a href="https://thedocs.worldbank.org/en/doc/42712a1018d536bb86c35018b9600c53-0310062021/towards-a-multisectoral-action-plan-for-sustainable-plastic-management-in-bangladesh" target="_blank" rel="noopener">A December 2021 World Bank report</a> found that annual plastic consumption per person in urban areas tripled between 2005 and 2020, from 3 kilograms to 9 kilograms.</p>
 <p>Reuse remains negligible. In South-East Asia, it replaces only about 900,000 of the 146 billion personal and home care sachets used annually, roughly 0.0006 percent, <a href="https://content.ellenmacarthurfoundation.org/m/33b133c21a66cdba/original/Flexible-Packaging-Supplementary-information.pdf" target="_blank" rel="noopener">according to the Ellen MacArthur Foundation</a>. The foundation argues that mandatory, fee-based EPR is the only proven mechanism for providing steady funding for waste collection. But <a href="https://content.ellenmacarthurfoundation.org/m/386e4ebdfb902fe2/original/Paper-Flexibles-S-03-26.pdf" target="_blank" rel="noopener">it also warns</a> that few examples show such measures closing the gap between the cost of recycling small flexible packaging and the value of recovered material.</p>
 </div>
-<section class="chap sy sy-op" id="sb-solution" aria-label="The solution">
-<div class="sy-stick"><div class="sy-bg"><img src="img/DSC06924.jpg" alt="" class="sy-img on" loading="lazy" decoding="async"><div class="sy-shade"></div></div><p class="sy-credit">Photo: Md. Al Amin Tusher</p></div>
-<div class="sy-steps"><div class="sy-step"><div class="sy-card"><h2 class="sy-h2">The solution</h2><p>On 13 August 2026, the Ministry of Environment, Forest and Climate Change gazetted the Extended Producer Responsibility (EPR) Guidelines on Plastic Waste Management, 2026. The guidelines divide plastic into five categories, explicitly placing mini-packs under flexible plastic alongside films, wrappers, laminates and multilayer packaging. The Department of Environment (DoE) plans to bring companies into the system in phases.</p></div></div></div>
 </section>
+<section class="chap" id="sb-solution">
+<div class="col">
+<div class="chap-head"><h2>The solution</h2></div>
+</div>
 <div class="col"><div class="qc"><p class="qc-q">If a company produces 10,000 tonnes of plastic, randomly takes back 10,000 tonnes from anywhere in the market and says it has taken back its own goods, that will not do.</p><p class="qc-by">Dr. Ahmad Kamruzzaman Majumder<span>Professor of environmental science, Stamford University Bangladesh</span></p></div></div>
 <div class="col">
+<p>On 13 August 2026, the Ministry of Environment, Forest and Climate Change gazetted the Extended Producer Responsibility (EPR) Guidelines on Plastic Waste Management, 2026. The guidelines divide plastic into five categories, explicitly placing mini-packs under flexible plastic alongside films, wrappers, laminates and multilayer packaging. The Department of Environment (DoE) plans to bring companies into the system in phases.</p>
 <p>Orphan plastic, such as wrappers on individual buns sold at roadside shops, is harder to trace to manufacturers. Some large brands already operate voluntary collection schemes with informal collectors. Shuvo questions whether these arrangements amount to genuine producer responsibility.</p>
 <p>“This is not fair,” he says, arguing that companies have not invested directly in recycling plants or collection hubs.</p>
 <p><a href="https://www.unilever.com.bd/sustainability/waste-free-world/" target="_blank" rel="noopener">Unilever Bangladesh acknowledges</a> that flexible packaging is harder to collect because it is worth less to recyclers than rigid plastic. Asked whether it collects the sachets it puts on the market, Faysal said: “If you ask, point blank, whether we bring back the sachet packet we put out, the answer is no. But we do bring back plastic in the same category.”</p>
@@ -874,6 +898,7 @@ $('sb-ecH').addEventListener('input',earn);race(115);earn()})();
 <p>These workers are part of the collection chain that EPR is supposed to strengthen. If companies establish formal systems without involving them, however, those who have long handled the country's plastic waste could lose their livelihoods.</p>
 <p>Manufacturers earn money when mini-packs are sold. Once empty, much of the cost falls on collectors, sorters, sanitation workers and the public. Whether the new guidelines change that arrangement will depend not on what the policy promises, but on what happens on Dhaka's streets, at scrap shops and along the Buriganga.</p>
 </div>
+</section>
 <div class="col" style="padding-top:28px"><p><em>This story was produced with the support from Internews’ Earth Journalism Network.</em></p></div>
 </main>
 

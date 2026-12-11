@@ -430,6 +430,11 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 #cs-story .colhead{display:grid;grid-template-columns:minmax(7em,9.5em) minmax(0,1fr);gap:12px;font:600 13px/1.3 var(--font-heading);color:var(--text-muted);padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid var(--text-strong)}
 #cs-story .col p a{color:var(--color-primary);text-decoration:underline;text-underline-offset:2px}
 #cs-story .card .lbl{display:block;font:600 12px/1.3 var(--font-heading);color:var(--text-muted);margin:10px 0 4px}
+#cs-story .split .bt{width:26px!important;height:70px!important;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 80'%3E%3Cpath d='M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z' fill='%23dfe6ee' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z' fill='%23f7f9fb' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M3.6 42h22.8v16H3.6z' fill='%234f95bc'/%3E%3C/svg%3E") center bottom/contain no-repeat}
+#cs-story .split #sb-nbBottles .bt{width:20px!important;height:54px!important}
+#cs-story .sachets span{width:14px;height:19px;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='1.5' fill='%23ffffff' stroke='%23182c45' stroke-width='1'/%3E%3Cpath d='M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4' stroke='%23a7a7a2' stroke-width='.8'/%3E%3Crect x='4' y='9.5' width='12' height='6' rx='1' fill='%23182c45'/%3E%3C/svg%3E") center/contain no-repeat}
+#cs-story .split .c-legend i{width:10px;height:14px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='1.5' fill='%23ffffff' stroke='%23182c45' stroke-width='1'/%3E%3Cpath d='M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4' stroke='%23a7a7a2' stroke-width='.8'/%3E%3Crect x='4' y='9.5' width='12' height='6' rx='1' fill='%23182c45'/%3E%3C/svg%3E") center/contain no-repeat}
+#cs-story .split .c-legend i.lo{width:8px;height:18px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 80'%3E%3Cpath d='M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z' fill='%23dfe6ee' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z' fill='%23f7f9fb' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M3.6 42h22.8v16H3.6z' fill='%234f95bc'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:560px){#cs-story .ct{font-size:14px}#cs-story .colhead{grid-template-columns:1fr 1fr}}
 </style>
 <div class="cs sb" id="cs-story">
@@ -446,6 +451,66 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 <!-- HERO END -->
 
 <main>
+<div class="col"><figure class="chart" id="sb-bal">
+<h3>One empty bottle weighs as much as about 35 sachets</h3>
+<p class="c-deck">Add sachets one by one and see when they match one empty 80 ml bottle, by shampoo and by plastic.</p>
+<div class="seg" role="group" aria-label="Controls" style="display:flex;flex-wrap:wrap;gap:2px">
+<button type="button" id="sb-balPlay" aria-pressed="false">Play</button><button type="button" id="sb-bal16" aria-pressed="false">16: same shampoo</button><button type="button" id="sb-bal35" aria-pressed="false">35: same plastic</button><button type="button" id="sb-bal0" aria-pressed="false">Reset</button>
+</div>
+<svg viewBox="0 0 680 300" width="100%" role="img" aria-labelledby="sb-balT" style="display:block;margin-top:14px;font-family:var(--font-heading)"><title id="sb-balT">Balance scale comparing one empty 80 ml bottle (17.67 g) with sachets of about 0.5 g each</title>
+<defs>
+<symbol id="sb-sym-sachet" viewBox="0 0 20 26"><rect x="1" y="1" width="18" height="24" rx="1.5" fill="#ffffff" stroke="#182c45" stroke-width="1"/><path d="M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4" stroke="#a7a7a2" stroke-width=".8"/><rect x="4" y="9.5" width="12" height="6" rx="1" fill="currentColor"/></symbol>
+<symbol id="sb-sym-bottle" viewBox="0 0 30 80"><path d="M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z" fill="#dfe6ee" stroke="#182c45" stroke-width="1.2"/><path d="M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z" fill="#f7f9fb" stroke="#182c45" stroke-width="1.2"/><path d="M3.6 42h22.8v16H3.6z" fill="#4f95bc"/></symbol>
+</defs>
+
+<polygon points="340,96 322,190 358,190" fill="var(--surface-placeholder)"/>
+<rect x="290" y="190" width="100" height="6" rx="3" fill="var(--text-faint)"/>
+<g id="sb-beam" style="transform-origin:340px 96px;transition:transform .35s ease">
+<rect x="140" y="93" width="400" height="6" rx="3" fill="var(--text-muted)"/>
+<line x1="170" y1="99" x2="150" y2="150" stroke="var(--text-faint)"/><line x1="170" y1="99" x2="190" y2="150" stroke="var(--text-faint)"/>
+<rect x="130" y="150" width="80" height="6" rx="3" fill="var(--text-muted)"/>
+<use href="#sb-sym-bottle" x="152" y="84" width="36" height="66"/>
+<line x1="510" y1="99" x2="490" y2="150" stroke="var(--text-faint)"/><line x1="510" y1="99" x2="530" y2="150" stroke="var(--text-faint)"/>
+<rect x="470" y="150" width="80" height="6" rx="3" fill="var(--text-muted)"/>
+<g id="sb-pile"></g>
+</g>
+<text x="170" y="36" text-anchor="middle" fill="var(--text-strong)" font-size="19" font-weight="650">1 empty bottle</text>
+<text x="170" y="60" text-anchor="middle" fill="var(--text-muted)" font-size="16">80 ml · 17.67 g</text>
+<text id="sb-balN" x="510" y="36" text-anchor="middle" fill="var(--text-strong)" font-size="19" font-weight="650">0 sachets</text>
+<text id="sb-balG" x="510" y="60" text-anchor="middle" fill="var(--text-muted)" font-size="16">0 g</text>
+<g id="sb-balRow"></g>
+<text id="sb-balM16" x="0" y="282" text-anchor="middle" fill="var(--text-muted)" font-size="16">16: same shampoo</text>
+<text x="637" y="282" text-anchor="end" fill="var(--text-muted)" font-size="16">35: same plastic</text>
+</svg>
+<input type="range" id="sb-balSl" min="0" max="35" step="1" value="0" aria-label="Number of sachets" style="width:100%;margin:8px 0 4px;accent-color:var(--color-primary)">
+<p id="sb-balMsg" style="margin:6px 0 0;font:500 15px/1.5 var(--font-heading);color:var(--text-default);min-height:46px">Drag the slider or press Play to add sachets, about 0.5 g each.</p>
+<div class="c-foot"><p class="c-src">Source: Netra News weighed an empty 80 ml shampoo bottle with its cap (17.67 g) and a full 5 ml shampoo sachet (5.48 g), both bought in Dhaka, December 2026. Empty sachet weight (about 0.5 g) is estimated by subtracting the shampoo.</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
+<script>
+(function(){var B=17.67,S=0.5,ns='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+var sl=$('sb-balSl'),row=$('sb-balRow'),pile=$('sb-pile'),beam=$('sb-beam'),cells=[],x0=42,w=14,g=3;
+for(var i=0;i<35;i++){var r=document.createElementNS(ns,'use');r.setAttribute('href','#sb-sym-sachet');r.setAttribute('x',x0+i*(w+g));r.setAttribute('y',224);r.setAttribute('width',w);r.setAttribute('height',28);r.style.transition='opacity .2s';row.appendChild(r);cells.push(r)}
+$('sb-balM16').setAttribute('x',x0+15*(w+g)+w/2);
+var tk=document.createElementNS(ns,'line'),tx=x0+16*(w+g)-g/2;tk.setAttribute('x1',tx);tk.setAttribute('x2',tx);tk.setAttribute('y1',218);tk.setAttribute('y2',258);tk.setAttribute('stroke','var(--text-muted)');tk.setAttribute('stroke-dasharray','3 3');row.appendChild(tk);
+function col(i){return i<16?'var(--color-primary)':'var(--cs-c2)'}
+function upd(n){n=+n;sl.value=n;var gr=n*S;
+cells.forEach(function(c,i){c.style.color=i<n?col(i):'#a7a7a2';c.style.opacity=i<n?1:.3});
+pile.innerHTML='';for(var i=0;i<n;i++){var p=document.createElementNS(ns,'use');p.setAttribute('href','#sb-sym-sachet');p.setAttribute('x',472+(i%7)*11);p.setAttribute('y',137-Math.floor(i/7)*11);p.setAttribute('width',10);p.setAttribute('height',13);p.style.color=col(i);pile.appendChild(p)}
+var a=-Math.max(-10,Math.min(10,(B-gr)/B*10));beam.style.transform='rotate('+a+'deg)';
+$('sb-balN').textContent=n+(n===1?' sachet':' sachets');$('sb-balG').textContent=n?'about '+(Math.round(gr*10)/10)+' g':'0 g';
+var t;if(n===0)t='Drag the slider or press Play to add sachets, about 0.5 g each.';
+else if(n<16)t=n+(n===1?' sachet holds ':' sachets hold ')+(n*5)+' ml of shampoo. The bottle still holds more.';
+else if(n===16)t='16 sachets hold the same 80 ml of shampoo as the bottle, with about 8 g of plastic: less than half the bottle\u2019s 17.67 g.';
+else if(n<35)t=n+' sachets: more shampoo than the bottle, and still lighter than it.';
+else t='About 35 empty sachets weigh as much as one empty bottle. By weight, sachets use no more plastic, but they are 35 separate pieces of multilayer film.';
+$('sb-balMsg').textContent=t}
+var timer=null,pb=$('sb-balPlay');function stop(){if(timer){clearInterval(timer);timer=null}pb.textContent='Play';pb.setAttribute('aria-pressed','false')}
+sl.addEventListener('input',function(){stop();upd(sl.value)});
+pb.addEventListener('click',function(){if(timer){stop();return}var n=+sl.value>=35?0:+sl.value,hold=0;pb.textContent='Pause';pb.setAttribute('aria-pressed','true');timer=setInterval(function(){if(n===16&&hold<8){hold++;return}n++;upd(n);if(n>=35)stop()},160)});
+$('sb-bal16').addEventListener('click',function(){stop();upd(16)});$('sb-bal35').addEventListener('click',function(){stop();upd(35)});$('sb-bal0').addEventListener('click',function(){stop();upd(0)});
+upd(0)})();
+</script>
+</figure></div>
+
 <div class="col lede chap">
 <p>Before plastic waste reaches the sorting yards along the Buriganga river, it passes through several hands. Asma Begum, her son Imon and Mubarak collect plastic from Dhaka's streets and sell it to scrap shops. But they rarely collect mini-packets, that’s because scrap shops are unwilling to buy them.</p>
 <p>Mubarak — who has worked in the trade for 12 years, currently stationed in Banani — says separating sachets requires considerably more effort. Asma — who has worked as a collector for over two decades, currently stationed in Rampura — says the volume has doubled in recent years. “Before, there wasn’t all this much of it,” she told Netra News.</p>

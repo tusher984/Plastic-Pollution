@@ -558,7 +558,8 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 #cs-story .sachets span{width:14px;height:19px;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='1.5' fill='%23ffffff' stroke='%23182c45' stroke-width='1'/%3E%3Cpath d='M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4' stroke='%23a7a7a2' stroke-width='.8'/%3E%3Crect x='4' y='9.5' width='12' height='6' rx='1' fill='%23182c45'/%3E%3C/svg%3E") center/contain no-repeat}
 #cs-story .split .c-legend i,#cs-story .icons .c-legend i{width:10px;height:14px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='1.5' fill='%23ffffff' stroke='%23182c45' stroke-width='1'/%3E%3Cpath d='M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4' stroke='%23a7a7a2' stroke-width='.8'/%3E%3Crect x='4' y='9.5' width='12' height='6' rx='1' fill='%23182c45'/%3E%3C/svg%3E") center/contain no-repeat}
 #cs-story .split .c-legend i.lo,#cs-story .icons .c-legend i.s2{width:8px;height:18px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 80'%3E%3Cpath d='M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z' fill='%23dfe6ee' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z' fill='%23f7f9fb' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M3.6 42h22.8v16H3.6z' fill='%234f95bc'/%3E%3C/svg%3E") center/contain no-repeat}
-#cs-story #sb-bal .seg{gap:6px!important}#cs-story #sb-bal .seg button{font-size:13px;font-weight:600;padding:5px 11px;min-height:30px;border-radius:15px}
+#cs-story #sb-bal .seg,#cs-story .pills .seg{gap:6px!important;display:flex;flex-wrap:wrap}#cs-story #sb-bal .seg button,#cs-story .pills .seg button{font-size:13px;font-weight:600;padding:5px 11px;min-height:30px;border-radius:15px}
+@media (max-width:560px){#cs-story #sb-dots svg text[font-size="17"]{font-size:34px!important}#cs-story #sb-dots svg text.dl{font-size:26px!important}}
 @media (max-width:600px){#cs-story .c-foot{flex-direction:column;align-items:flex-start;gap:12px}#cs-story .c-foot .c-src{max-width:none}}
 @media (max-width:560px){#cs-story #sb-bal svg text{font-size:27px!important}#cs-story #sb-bal svg #sb-balG,#cs-story #sb-bal svg text[font-size="16"]{font-size:22px!important}}
 @media (max-width:560px){#cs-story .ct{font-size:14px}#cs-story .colhead{grid-template-columns:1fr 1fr}}
@@ -605,17 +606,32 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 </div>
 <div class="wide"><figure class="photo"><img src="img/riverbank.jpg" alt="Waste and sacks dumped along a riverbank, with water hyacinth in the water" loading="lazy"><figcaption>Waste dumped along a riverbank, right beside the water. Photo: Md. Al Amin Tusher</figcaption></figure></div>
 <div class="col" style="margin-top:28px">
-<figure class="chart">
+<figure class="chart pills" id="sb-dots">
 <h3>Where Dhaka's plastic waste ends up</h3>
-<p class="c-deck">Share of total</p>
-<div class="rows">
-<div class="row"><span>Landfill</span><span class="bar"><b style="width:48%"></b></span><span class="val">48%</span></div>
-<div class="row"><span>Recycled</span><span class="bar"><b style="width:37%"></b></span><span class="val">37%</span></div>
-<div class="row"><span>Small rivers</span><span class="bar"><b class="hot" style="width:12%"></b></span><span class="val">12%</span></div>
-<div class="row"><span>Dumped elsewhere</span><span class="bar"><b class="hot" style="width:3%"></b></span><span class="val">3%</span></div>
-</div>
+<p class="c-deck">Share of total. Each square is one kilo out of every 100 kilos. Press Play to sort them.</p>
+<div class="seg" role="group" aria-label="Controls"><button type="button" id="sb-dPlay" aria-pressed="false">Play</button><button type="button" id="sb-dReset" aria-pressed="false">Mix</button></div>
+<svg viewBox="0 0 680 280" width="100%" role="img" aria-labelledby="sb-dT" style="display:block;margin-top:14px;font-family:var(--font-heading)"><title id="sb-dT">Of every 100 kilos of Dhaka's plastic waste, 48 go to landfill, 37 are recycled, 12 go into small rivers and 3 are dumped elsewhere</title>
+<g id="sb-dG"></g>
+<g id="sb-dL" style="transition:opacity .4s"></g>
+</svg>
 <div class="c-foot"><p class="c-src">Source: Centre for Policy Dialogue, Plastic Pollution in Bangladesh: Drivers, Impacts, and Solutions, 2023</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
+<script>
+(function(){var ns='http://www.w3.org/2000/svg',G=document.getElementById('sb-dG'),L=document.getElementById('sb-dL'),C=15,SZ=12;
+var bins=[['Landfill',48,'var(--text-faint)'],['Recycled',37,'var(--cs-c2)'],['Small rivers',12,'var(--color-primary)'],['Dumped elsewhere',3,'var(--color-primary)']];
+var cx=[95,265,435,595],dots=[],k=0;
+bins.forEach(function(b,bi){for(var j=0;j<b[1];j++){var r=document.createElementNS(ns,'rect');r.setAttribute('width',SZ);r.setAttribute('height',SZ);r.setAttribute('rx',2);r.setAttribute('fill',b[2]);if(bi===3)r.setAttribute('opacity','.55');r.style.transition='transform .9s cubic-bezier(.4,0,.2,1) '+(Math.random()*0.35).toFixed(2)+'s';
+var col=j%6,row=Math.floor(j/6);var fx=cx[bi]-3*C+col*C,fy=192-row*C;
+var gi=k,gx=265+(gi%10)*C,gy=42+Math.floor(gi/10)*C;dots.push({r:r,f:[fx,fy],m:[gx,gy]});G.appendChild(r);k++}});
+var order=dots.map(function(_,i){return i}).sort(function(){return Math.random()-.5});order.forEach(function(o,i){dots[o].m=[265+(i%10)*C,42+Math.floor(i/10)*C]});
+bins.forEach(function(b,bi){var t=document.createElementNS(ns,'text');t.setAttribute('x',cx[bi]);t.setAttribute('y',232);t.setAttribute('text-anchor','middle');t.setAttribute('fill','var(--text-strong)');t.setAttribute('font-size','17');t.setAttribute('font-weight','650');t.textContent=b[1]+'%';L.appendChild(t);
+var parts=b[0]==='Dumped elsewhere'?['Dumped','elsewhere']:[b[0]];parts.forEach(function(w,wi){var u=document.createElementNS(ns,'text');u.setAttribute('x',cx[bi]);u.setAttribute('y',254+wi*20);u.setAttribute('text-anchor','middle');u.setAttribute('fill','var(--text-muted)');u.setAttribute('font-size','14');u.setAttribute('class','dl');u.textContent=w;L.appendChild(u)})});
+function place(s){dots.forEach(function(d){var p=d[s];d.r.style.transform='translate('+p[0]+'px,'+p[1]+'px)'});L.style.opacity=s==='f'?1:0}
+document.getElementById('sb-dPlay').addEventListener('click',function(){place('m');setTimeout(function(){place('f')},700)});
+document.getElementById('sb-dReset').addEventListener('click',function(){place('m')});
+dots.forEach(function(d){d.r.style.transition='none'});place('f');requestAnimationFrame(function(){dots.forEach(function(d){d.r.style.transition='transform .9s cubic-bezier(.4,0,.2,1) '+(Math.random()*0.35).toFixed(2)+'s'})})})();
+</script>
 </figure>
+
 </div>
 <div class="wide gal-wrap">
 <div class="gal" tabindex="0" aria-label="Photos from the Sundarbans">
@@ -709,18 +725,56 @@ upd(0)})();
 </script>
 </figure></div>
 
+<div class="col"><figure class="chart" id="sb-house">
+<h3>Your household's sachets</h3>
+<p class="c-deck">How many sachets does your household use in a week, counting shampoo, spices, coffee, detergent and snacks?</p>
+<label class="lab" for="sb-hN">Sachets a week: <b id="sb-hNo">10</b></label>
+<input type="range" id="sb-hN" min="1" max="60" step="1" value="10" style="width:100%;accent-color:var(--color-primary)">
+<p style="margin:14px 0 4px"><span class="big" id="sb-hY">520</span> <span class="lab">sachets a year</span></p>
+<p id="sb-hTxt" style="margin:6px 0 0;font:500 16px/1.5 var(--font-heading);color:var(--text-default)"></p>
+<div class="c-foot"><p class="c-src">Source: Netra News calculation, using about 0.5 g of plastic per empty sachet (estimated) and 17.67 g per empty 80 ml bottle with cap (measured).</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function u(){var n=+$('sb-hN').value,y=n*52,g=y*0.5,b=g/17.67;$('sb-hNo').textContent=n;$('sb-hY').textContent=y.toLocaleString('en');
+var gs=g>=1000?(Math.round(g/100)/10)+' kg':Math.round(g)+' g';
+$('sb-hTxt').textContent='That is about '+gs+' of plastic a year, as much as '+Math.round(b)+' empty 80 ml bottles, but in '+y.toLocaleString('en')+' separate pieces that collectors rarely pick up.'}
+$('sb-hN').addEventListener('input',u);u()})();
+</script>
+</figure>
+</div>
 <div class="col">
 <p>S. M. Faysal, public relations and projects manager at Unilever Bangladesh, says sachets generate no profit for the company. He describes them as a last resort for making products accessible to consumers in remote areas.</p>
 <p>For collectors, however, the economics do not add up. The Ellen MacArthur Foundation's <a href="https://content.ellenmacarthurfoundation.org/m/33b133c21a66cdba/original/Flexible-Packaging-Supplementary-information.pdf" target="_blank" rel="noopener">2022 estimates for South-East Asia</a> show that sachets take considerably longer to collect than PET bottles while offering lower returns. To earn even half as much per hour as they do from PET bottles, sachet prices would need to increase approximately 11-fold.</p>
-<figure class="chart icons">
+<figure class="chart pills icons" id="sb-ec">
 <h3>Collecting one kilo</h3>
-<div class="seg" role="group" aria-label="Measure">
-<button type="button" id="sb-mTime" aria-pressed="true">Time</button><button type="button" id="sb-mPay" aria-pressed="false">Pay</button>
+<p class="c-deck">Sachets take almost three times as long to gather as PET bottles, and pay far less. Press Play to race the two, then pick how long a collector works.</p>
+<div class="seg" role="group" aria-label="Race controls"><button type="button" id="sb-ecPlay" aria-pressed="false">Play</button><button type="button" id="sb-ecReset" aria-pressed="false">Reset</button></div>
+<p class="lab" style="margin:14px 0 6px">Minutes of work: <b id="sb-ecMin">115</b></p>
+<div class="rows">
+<div class="row"><span>Sachets</span><span class="bar"><b class="hot" id="sb-ecS" style="width:34.8%"></b></span><span class="val" id="sb-ecSv">1.0 kg</span></div>
+<div class="row"><span>PET bottles</span><span class="bar"><b id="sb-ecP" style="width:100%"></b></span><span class="val" id="sb-ecPv">2.9 kg</span></div>
 </div>
-<div class="rows" id="sb-econ"></div>
+<p class="lab" style="margin:4px 0 22px">One kilo of sachets takes 115 minutes and pays about Tk 6. One kilo of PET bottles takes 40 minutes and pays about Tk 47.</p>
+<label class="lab" for="sb-ecH">Hours worked in a day: <b id="sb-ecHo">8</b></label>
+<input type="range" id="sb-ecH" min="1" max="10" step="1" value="8" style="width:100%;accent-color:var(--color-primary)">
+<div class="rows" style="margin-top:10px">
+<div class="row"><span>Sachets only</span><span class="bar"><b class="hot" id="sb-ecES" style="width:3.5%"></b></span><span class="val" id="sb-ecESv">about Tk 20</span></div>
+<div class="row"><span>PET bottles only</span><span class="bar"><b id="sb-ecEP" style="width:100%"></b></span><span class="val" id="sb-ecEPv">about Tk 561</span></div>
+</div>
 <p class="c-legend"><span><i></i>Sachets</span><span><i class="s2"></i>PET bottles</span></p>
-<div class="c-foot"><p class="c-src">Source: Ellen MacArthur Foundation, Flexible Packaging: Supplementary Information, 2022 (modelled figures)</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
+<div class="c-foot"><p class="c-src">Source: Ellen MacArthur Foundation, Flexible Packaging: Supplementary Information, 2022 (modelled figures for South-East Asia: USD 0.05 a kilo and USD 0.02 an hour for sachets; USD 0.38 a kilo and USD 0.57 an hour for PET bottles). Converted at about Tk 123 per USD.</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},MAXKG=115/40,timer=null;
+function race(t){$('sb-ecMin').textContent=Math.round(t);var s=t/115,p=t/40;$('sb-ecS').style.width=(s/MAXKG*100)+'%';$('sb-ecP').style.width=(p/MAXKG*100)+'%';$('sb-ecSv').textContent=s.toFixed(1)+' kg';$('sb-ecPv').textContent=p.toFixed(1)+' kg'}
+function stop(){if(timer){clearInterval(timer);timer=null}$('sb-ecPlay').textContent='Play'}
+$('sb-ecPlay').addEventListener('click',function(){if(timer){stop();return}var t=+$('sb-ecMin').textContent>=115?0:+$('sb-ecMin').textContent;this.textContent='Pause';timer=setInterval(function(){t=Math.min(115,t+1);race(t);if(t>=115)stop()},45)});
+$('sb-ecReset').addEventListener('click',function(){stop();race(0)});
+var bars=[$('sb-ecS'),$('sb-ecP')];bars.forEach(function(b){b.style.transition='width .08s linear'});
+function earn(){var h=+$('sb-ecH').value,s=h*0.02*123,p=h*0.57*123,mx=10*0.57*123;$('sb-ecHo').textContent=h;$('sb-ecES').style.width=(s/mx*100)+'%';$('sb-ecEP').style.width=(p/mx*100)+'%';$('sb-ecESv').textContent='about Tk '+Math.round(s);$('sb-ecEPv').textContent='about Tk '+Math.round(p)}
+$('sb-ecH').addEventListener('input',earn);race(115);earn()})();
+</script>
 </figure>
+
 </div>
 </section>
 <section class="chap" id="sb-problem">

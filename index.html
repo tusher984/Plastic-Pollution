@@ -536,6 +536,7 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 #cs-story .sb-replay:hover{background:var(--surface-placeholder)}
 #cs-story .sb-replay:active{transform:rotate(-180deg)}
 #cs-story .sb-replay:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+#cs-story .qc::before{content:none;display:none}
 #cs-story .trio{margin:0;align-items:stretch}
 #cs-story .trio .card{padding:20px 20px 16px}
 #cs-story .tq{font:700 15px/1.3 var(--font-heading);color:var(--text-strong);margin:0 0 14px}
@@ -666,18 +667,21 @@ function q(){if(!t){t=1;requestAnimationFrame(upd)}}addEventListener('scroll',q,
 (function(){var ns='http://www.w3.org/2000/svg',G=document.getElementById('sb-dG'),L=document.getElementById('sb-dL'),C=15,SZ=12;
 var bins=[['Landfill',48,'var(--text-faint)'],['Recycled',37,'var(--cs-c2)'],['Small rivers',12,'var(--color-primary)'],['Dumped elsewhere',3,'var(--color-primary)']];
 var cx=[95,265,435,595],dots=[],k=0;
-bins.forEach(function(b,bi){for(var j=0;j<b[1];j++){var r=document.createElementNS(ns,'rect');r.setAttribute('width',SZ);r.setAttribute('height',SZ);r.setAttribute('rx',2);r.setAttribute('fill',b[2]);if(bi===3)r.setAttribute('opacity','.55');r.style.transition='transform .9s cubic-bezier(.4,0,.2,1) '+(Math.random()*0.35).toFixed(2)+'s';
+bins.forEach(function(b,bi){for(var j=0;j<b[1];j++){var r=document.createElementNS(ns,'rect');r.setAttribute('width',SZ);r.setAttribute('height',SZ);r.setAttribute('fill',b[2]);if(bi===3)r.setAttribute('opacity','.55');r.style.transition='transform .9s cubic-bezier(.4,0,.2,1) '+(Math.random()*0.35).toFixed(2)+'s';
 var col=j%6,row=Math.floor(j/6);var fx=cx[bi]-3*C+col*C,fy=192-row*C;
 var gi=k,gx=265+(gi%10)*C,gy=42+Math.floor(gi/10)*C;dots.push({r:r,f:[fx,fy],m:[gx,gy]});G.appendChild(r);k++}});
 var order=dots.map(function(_,i){return i}).sort(function(){return Math.random()-.5});order.forEach(function(o,i){dots[o].m=[265+(i%10)*C,42+Math.floor(i/10)*C]});
 bins.forEach(function(b,bi){var t=document.createElementNS(ns,'text');t.setAttribute('x',cx[bi]);t.setAttribute('y',232);t.setAttribute('text-anchor','middle');t.setAttribute('fill','var(--text-strong)');t.setAttribute('font-size','17');t.setAttribute('font-weight','650');t.textContent=b[1]+'%';L.appendChild(t);
 var parts=b[0]==='Dumped elsewhere'?['Dumped','elsewhere']:[b[0]];parts.forEach(function(w,wi){var u=document.createElementNS(ns,'text');u.setAttribute('x',cx[bi]);u.setAttribute('y',254+wi*20);u.setAttribute('text-anchor','middle');u.setAttribute('fill','var(--text-muted)');u.setAttribute('font-size','14');u.setAttribute('class','dl');u.textContent=w;L.appendChild(u)})});
-function place(s){dots.forEach(function(d){var p=d[s];d.r.style.transform='translate('+p[0]+'px,'+p[1]+'px)'});L.style.opacity=s==='f'?1:0}
-var fig=document.getElementById('sb-dots'),done=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function sortIt(){place('f')}
-document.getElementById('sb-dPlay').addEventListener('click',function(){place('m');setTimeout(sortIt,1000)});
-dots.forEach(function(d){d.r.style.transition='none'});place(rm?'f':'m');requestAnimationFrame(function(){dots.forEach(function(d){d.r.style.transition='transform 1.1s cubic-bezier(.4,0,.2,1) '+(Math.random()*0.5).toFixed(2)+'s'})});
-if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!done){done=1;setTimeout(sortIt,1000);io.disconnect()}})},{threshold:.55});io.observe(fig)}else place('f');
+var leg=document.querySelector('#sb-dots .sb-dleg');if(leg){leg.style.overflow='hidden';leg.style.transition='opacity .35s ease, max-height .6s ease .15s, margin .6s ease .15s';leg.style.maxHeight='80px'}
+function place(s){dots.forEach(function(d){var p=d[s];d.r.style.transform='translate('+p[0]+'px,'+p[1]+'px)'});L.style.opacity=s==='f'?1:0;if(leg){var on=s==='m';leg.style.opacity=on?1:0;leg.style.maxHeight=on?'80px':'0px';leg.style.marginTop=on?'':'0px';leg.style.marginBottom=on?'':'0px'}}
+var fig=document.getElementById('sb-dots'),tm=null,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tr(on){dots.forEach(function(d){d.r.style.transition=on?'transform 1.1s cubic-bezier(.4,0,.2,1) '+d.dl+'s':'none'});if(leg)leg.style.transition=on?'opacity .35s ease, max-height .6s ease .15s, margin .6s ease .15s':'none'}
+dots.forEach(function(d){d.dl=(Math.random()*0.45).toFixed(2)});
+function reset(){clearTimeout(tm);tr(false);place('m');fig.getBoundingClientRect();tr(true)}
+function play(d){reset();tm=setTimeout(function(){place('f')},d)}
+document.getElementById('sb-dPlay').addEventListener('click',function(){play(450)});
+if(rm||!('IntersectionObserver' in window)){tr(false);place('f')}else{reset();var inV=0;new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5&&!inV){inV=1;play(350)}else if(e.intersectionRatio===0&&inV){inV=0;reset()}})},{threshold:[0,.5]}).observe(fig)}
 })();
 </script>
 </figure>
@@ -785,7 +789,7 @@ sl.addEventListener('input',function(){stop();upd(sl.value)});
 pb.addEventListener('click',function(){if(timer){stop();return}var n=+sl.value>=35?0:+sl.value,hold=0;pb.textContent='Pause';pb.setAttribute('aria-pressed','true');timer=setInterval(function(){if(n===16&&hold<8){hold++;return}n++;upd(n);if(n>=35)stop()},160)});
 $('sb-bal16').addEventListener('click',function(){stop();upd(16)});$('sb-bal35').addEventListener('click',function(){stop();upd(35)});$('sb-bal0').addEventListener('click',function(){stop();upd(0)});
 upd(0);
-var seen=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){upd(35)}else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=1;io.disconnect();setTimeout(function(){if(!timer&&+sl.value===0)pb.click()},1000)}})},{threshold:.5});io.observe($('sb-bal'))}})();
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,st=null;if(rm){upd(35)}else if('IntersectionObserver' in window){var inV=0;new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5&&!inV){inV=1;stop();upd(0);clearTimeout(st);st=setTimeout(function(){if(!timer)pb.click()},300)}else if(e.intersectionRatio===0&&inV){inV=0;clearTimeout(st);stop();upd(0)}})},{threshold:[0,.5]}).observe($('sb-bal'))}})();
 </script>
 </figure></div>
 
@@ -826,7 +830,7 @@ var seen=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 <p>Dr. Ahmad Kamruzzaman Majumder, a professor of environmental science at Stamford University Bangladesh, says domestic recycling could also reduce Bangladesh's dependence on imported raw plastic materials and save foreign currency.</p>
 <p>“The challenge is that not every plastic product can be recycled,” he says. “People think every plastic can be recycled if we want to, but in practice that is expensive.”</p>
 </div>
-<div class="col"><div class="qc"><p class="qc-q">Because its recycling value is low, no collection system has grown up around it.</p><p class="qc-by">Fahim Uddin Shuvo<span>Founder and managing director, Garbageman</span></p></div></div>
+<div class="col"><div class="qc"><p class="qc-q">“Because its recycling value is low, no collection system has grown up around it.”</p><p class="qc-by">Fahim Uddin Shuvo<span>Founder and managing director, Garbageman</span></p></div></div>
 </section>
 <section class="chap" id="sb-companies">
 <div class="col">
@@ -840,7 +844,7 @@ var seen=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 <p>Mridha argued that discontinuing mini-packs would disproportionately affect low-income consumers, including students and day labourers who can afford a sachet of sauce with a singara but not a full bottle. It would also affect factory jobs and tomato farmers supplying the industry.</p>
 <p>“At present, there is no equally practical and affordable alternative that can serve this consumer segment,” he wrote, arguing that the priority should be collection, recycling and effective EPR.</p>
 </div>
-<div class="col"><div class="qc"><p class="qc-q">…and most importantly, we will be blamed a little less.</p><p class="qc-by">Shamim Ahmed<span>President, BPGMEA</span></p></div></div>
+<div class="col"><div class="qc"><p class="qc-q">“and most importantly, we will be blamed a little less.”</p><p class="qc-by">Shamim Ahmed<span>President, BPGMEA</span></p></div></div>
 <div class="col">
 <p>The Bangladesh Plastic Goods Manufacturers and Exporters Association (BPGMEA) also supports EPR. Its president, Shamim Ahmed, says proper implementation could bring plastic waste under control, “and most importantly, we will be blamed a little less.”</p>
 <p>Ahmed says his members manufacture packaging according to customers' orders, printing rolls of film that customers cut into different sizes. “Whoever gives me an order, I will make that,” he says.</p>
@@ -876,7 +880,7 @@ var seen=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 <div class="col">
 <div class="chap-head"><h2>The solution</h2></div>
 </div>
-<div class="col"><div class="qc"><p class="qc-q">If a company produces 10,000 tonnes of plastic, randomly takes back 10,000 tonnes from anywhere in the market and says it has taken back its own goods, that will not do.</p><p class="qc-by">Dr. Ahmad Kamruzzaman Majumder<span>Professor of environmental science, Stamford University Bangladesh</span></p></div></div>
+<div class="col"><div class="qc"><p class="qc-q">“If a company produces 10,000 tonnes of plastic, randomly takes back 10,000 tonnes from anywhere in the market and says it has taken back its own goods, that will not do,” he says.</p><p class="qc-by">Dr. Ahmad Kamruzzaman Majumder<span>Professor of environmental science, Stamford University Bangladesh</span></p></div></div>
 <div class="col">
 <p>On 13 August 2026, the Ministry of Environment, Forest and Climate Change gazetted the Extended Producer Responsibility (EPR) Guidelines on Plastic Waste Management, 2026. The guidelines divide plastic into five categories, explicitly placing mini-packs under flexible plastic alongside films, wrappers, laminates and multilayer packaging. The Department of Environment (DoE) plans to bring companies into the system in phases.</p>
 <p>Orphan plastic, such as wrappers on individual buns sold at roadside shops, is harder to trace to manufacturers. Some large brands already operate voluntary collection schemes with informal collectors. Shuvo questions whether these arrangements amount to genuine producer responsibility.</p>
@@ -905,7 +909,7 @@ var seen=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 </figure>
 </div>
 <!-- ===== END NETRA EMBED SWAP 4 ===== -->
-<div class="col"><div class="qc"><p class="qc-q">A good document can be called a success only when it is implemented well in the field. Otherwise, it is just like a good book sitting in a showcase.</p><p class="qc-by">Dr. Abdullah Al Mamun<span>Deputy director, Department of Environment</span></p></div></div>
+<div class="col"><div class="qc"><p class="qc-q">“A good document can be called a success only when it is implemented well in the field,” he says. “Otherwise, it is just like a good book sitting in a showcase.”</p><p class="qc-by">Dr. Abdullah Al Mamun<span>Deputy director, Department of Environment</span></p></div></div>
 <div class="col">
 <p>For Kamruzzaman, financial incentives could encourage returns. Bangladesh once operated a deposit system for glass soft-drink bottles, with customers receiving their deposits back when they returned the bottles. He suggests applying the same principle to plastic: charge Tk 12 for a Tk 10 product and refund Tk 2 when the packaging is returned. He also wants producers to compensate for packaging they fail to recover and suggests refillable shampoo and cream bottles as alternatives to disposable pouches.</p>
 <p>More than three months after the guidelines were gazetted, implementation was still being developed. Mamun says the DoE has sought the Finance Ministry's clearance on registration and renewal fees and is considering a dedicated EPR cell. It is preparing a list of large brand owners for initial registration, but staff shortages remain a major obstacle.</p>
@@ -921,13 +925,14 @@ var seen=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 <div class="col" style="padding-top:28px"><p><em>This story was produced with the support from Internews’ Earth Journalism Network.</em></p></div>
 <script>(function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!('IntersectionObserver' in window))return;
 var figs=[].slice.call(document.querySelectorAll('#cs-story figure.chart')).filter(function(f){return f.id!=='sb-dots'&&f.id!=='sb-bal'});
-figs.forEach(function(f){var bars=[].slice.call(f.querySelectorAll('.bar b'));bars.forEach(function(b){b.dataset.w=b.style.width;b.style.transition='none';b.style.width='0'});
-var items=[].slice.call(f.querySelectorAll('.card, tbody tr'));items.forEach(function(e){e.style.opacity='0';e.style.transform='translateY(14px)'});
-var nums=[].slice.call(f.querySelectorAll('.tn'));nums.forEach(function(n){n.dataset.v=n.textContent.replace(/,/g,'');n.textContent='0'});
-f._go=function(){items.forEach(function(e,i){e.style.transition='opacity .6s ease '+(i*.15)+'s, transform .6s ease '+(i*.15)+'s';e.style.opacity='1';e.style.transform='none'});
-bars.forEach(function(b,i){b.style.transition='width 1.1s cubic-bezier(.3,0,.2,1) '+(.25+i*.12)+'s';b.style.width=b.dataset.w});
-nums.forEach(function(n){var v=+n.dataset.v,t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);p=1-Math.pow(1-p,3);n.textContent=Math.round(v*p).toLocaleString('en');if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})}});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);setTimeout(function(){e.target._go()},800)}})},{threshold:.35});
+figs.forEach(function(f){var bars=[].slice.call(f.querySelectorAll('.bar b')),items=[].slice.call(f.querySelectorAll('.card, tbody tr')),nums=[].slice.call(f.querySelectorAll('.tn')),tm=null;
+bars.forEach(function(b){b.dataset.w=b.style.width});nums.forEach(function(n){n.dataset.v=n.textContent.replace(/,/g,'')});
+f._reset=function(){clearTimeout(tm);bars.forEach(function(b){b.style.transition='none';b.style.width='0'});items.forEach(function(e){e.style.transition='none';e.style.opacity='0';e.style.transform='translateY(14px)'});nums.forEach(function(n){n._run=0;n.textContent='0'});f.getBoundingClientRect()};
+f._go=function(){items.forEach(function(e,i){e.style.transition='opacity .55s ease '+(i*.12)+'s, transform .55s ease '+(i*.12)+'s';e.style.opacity='1';e.style.transform='none'});
+bars.forEach(function(b,i){b.style.transition='width 1s cubic-bezier(.3,0,.2,1) '+(.15+i*.1)+'s';b.style.width=b.dataset.w});
+nums.forEach(function(n){var v=+n.dataset.v,t0=null,id=n._run=(n._run||0)+1;function st(t){if(n._run!==id)return;if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100);p=1-Math.pow(1-p,3);n.textContent=Math.round(v*p).toLocaleString('en');if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})};
+f._play=function(){f._reset();tm=setTimeout(f._go,250)};f._reset()});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target;if(e.intersectionRatio>=.35&&!f._in){f._in=1;f._play()}else if(e.intersectionRatio===0&&f._in){f._in=0;f._reset()}})},{threshold:[0,.35]});
 figs.forEach(function(f){io.observe(f)})})();
 </script>
 </main>

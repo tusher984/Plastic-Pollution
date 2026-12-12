@@ -236,7 +236,7 @@
 #cs-story .map .dot{cursor:pointer;transition:opacity .2s}
 #cs-story .map .dot.off{opacity:0;pointer-events:none}
 #cs-story .map .dot.sel{stroke:var(--text-strong);stroke-width:1.5;fill-opacity:.95}
-#cs-story .mtip{position:absolute;z-index:3;width:min(280px,80vw);background:var(--surface-page);color:var(--text-default);border:1px solid var(--surface-placeholder);padding:10px 12px;font:400 13.5px/1.4 var(--font-heading);pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#cs-story .mtip{position:absolute;z-index:3;width:min(280px,80vw);background:var(--surface-page);color:var(--text-default);border:1px solid var(--surface-placeholder);padding:10px 12px;font:400 13.5px/1.4 var(--font-heading);pointer-events:none;}
 #cs-story .mtip[hidden]{display:none}
 #cs-story .mtip b{display:block;font-weight:700;color:var(--text-strong);margin-bottom:2px}
 #cs-story .mtip .k{color:var(--color-primary);font-weight:600}
@@ -309,7 +309,7 @@
 #cs-story .gyl{position:absolute;left:0;right:0;top:100%;margin-top:8px;text-align:center;font:400 13.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-muted)}
 #cs-story .gy::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--text-faint);opacity:0;pointer-events:none}
 #cs-story .gy:hover::after,#cs-story .gy:focus::after{opacity:1}
-#cs-story .gtt{display:none;position:absolute;z-index:4;top:6%;left:calc(50% + 12px);width:230px;background:var(--surface-sunken);border:1px solid var(--surface-placeholder);box-shadow:0 2px 10px rgba(0,0,0,.12);padding:14px 16px;font:400 14.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-default)}
+#cs-story .gtt{display:none;position:absolute;z-index:4;top:6%;left:calc(50% + 12px);width:230px;background:var(--surface-sunken);border:1px solid var(--surface-placeholder);padding:14px 16px;font:400 14.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-default)}
 #cs-story .gy:nth-child(n+5) .gtt{left:auto;right:calc(50% + 12px)}
 #cs-story .gy:hover .gtt,#cs-story .gy:focus .gtt{display:block}
 #cs-story .gtt strong{display:block;font-weight:700;color:var(--text-strong);margin-bottom:8px}
@@ -342,11 +342,11 @@
 #cs-story .c-legend i.sq{width:22px;height:4px;vertical-align:4px;background:var(--color-primary);position:relative}
 
 /* ---- Chart style: Netra chart template (cream card, navy/blue/green, mono axes, logo) ---- */
-#cs-story .chart{--color-primary:#182c45;--cs-c2:#4f95bc;--cs-c3:#7aaa88;--surface-sunken:#f6f5f1;--surface-page:#f6f5f1;--surface-placeholder:#e4e2dc;--text-faint:#a7a7a2;--text-muted:#6b6b68;--text-strong:#141414;--text-default:#2a2a2a;--on-accent:#ffffff;--cs-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-sunken)}
-html.dark-mode #cs-story .chart{--color-primary:#9cc3e6;--cs-c2:#4f95bc;--cs-c3:#7aaa88;--surface-sunken:#1c1f22;--surface-page:#1c1f22;--surface-placeholder:#33373b;--text-faint:#6c7278;--text-muted:#a2a7ad;--text-strong:#f2f3f4;--text-default:#cfd2d5;--on-accent:#111315}
+#cs-story .chart{--cs-c2:#23935a;--cs-c3:#7aaa88;background:var(--surface-sunken)}
+html.dark-mode #cs-story .chart{--cs-c2:#52b386;--cs-c3:#8cc49c}
 #cs-story .chart h3{font:700 clamp(24px,3.2vw,34px)/1.12 var(--font-heading);letter-spacing:-.01em;color:var(--text-strong);margin:0 0 10px}
 #cs-story .chart .c-deck{font:400 clamp(16px,1.9vw,20px)/1.4 var(--font-heading);color:var(--text-muted);margin:0 0 20px}
-#cs-story .chart .c-src{font:400 13.5px/1.45 var(--cs-mono);color:var(--text-muted);margin:0}
+#cs-story .chart .c-src{font:400 13.5px/1.45 var(--font-mono);color:var(--text-muted);margin:0}
 #cs-story .c-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:22px 0 0}
 #cs-story .c-logo{height:22px;width:auto;flex:0 0 auto}
 #cs-story .c-logo.dk{display:none}
@@ -376,9 +376,9 @@ html.dark-mode #cs-story .gb em{background:var(--surface-page)}
 #cs-story .chart .bar{background:transparent}
 #cs-story .c-legend i.gr{background:var(--text-faint)}#cs-story .c-logo{flex:none}#cs-story .chart .bt{background:var(--cs-c3)}#cs-story .c-legend i.s2{background:var(--cs-c2)}
 /* mono axes */
-#cs-story .cy,#cs-story .g100 i,#cs-story .gl i,#cs-story .gyl,#cs-story .chart .val,#cs-story .chart .cv{font-family:var(--cs-mono)}
+#cs-story .cy,#cs-story .g100 i,#cs-story .gl i,#cs-story .gyl,#cs-story .chart .val,#cs-story .chart .cv{font-family:var(--font-mono)}
 #cs-story .cols,#cs-story .gcols{border-bottom-color:var(--text-strong)}
-#cs-story .gtt{background:var(--surface-sunken);font-family:var(--cs-mono)}
+#cs-story .gtt{background:var(--surface-sunken);font-family:var(--font-mono)}
 html:not(.dark-mode) #cs-story .gtt{background:#f1f2f2}
 #cs-story .ctog label{background:var(--surface-page);border-color:var(--surface-placeholder)}
 #cs-story .map .u{stroke:var(--surface-page)}
@@ -398,7 +398,7 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 
 
 /* ---- Map: matched to the Netra chart-tool exports (fonts, colours, tooltip, logo) ---- */
-#cs-story figure.chart.map{--color-primary:#0a5f7a;--surface-sunken:#f6f5f0;--surface-page:#f6f5f0;--surface-placeholder:#e4e2dc;--text-faint:#a7a7a2;--text-muted:#687177;--text-strong:#171817;--text-default:#242624;--on-accent:#fff;--m-c:#1f4e78;--m-bg:#ffffff;--m-zero:#e3e5e8;background:#f6f5f0;padding:24px;font-family:"museo-sans","museo-fallback","Noto Sans Bengali",Arial,sans-serif}
+#cs-story figure.chart.map{--m-c:#1f4e78;--m-bg:#ffffff;--m-zero:#e3e5e8;background:#f6f5f0;padding:24px;font-family:"museo-sans","museo-fallback","Noto Sans Bengali",Arial,sans-serif}
 #cs-story figure.chart.map h3{font:700 30px/1.17 "museo-sans","museo-fallback",Arial,sans-serif;letter-spacing:-.025em;color:#171817;margin:0 0 8px}
 #cs-story figure.chart.map .c-deck{font:400 15.5px/1.36 "museo-sans","museo-fallback",Arial,sans-serif;color:#687177;margin:0 0 18px}
 #cs-story figure.chart.map .c-src,#cs-story figure.chart.map .mhint{font:400 10.5px/1.5 "IBM Plex Mono","Geist Mono Variable",ui-monospace,SFMono-Regular,Menlo,monospace;color:#687177}
@@ -410,7 +410,7 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 #cs-story figure.chart.map .mctl button{font:500 12.5px "museo-sans","museo-fallback",Arial,sans-serif;color:#242624;background:#f6f5f0;border:1px solid #d6d4cd;min-height:30px;padding:4px 10px}
 #cs-story figure.chart.map .mctl button[aria-pressed="true"]{background:#0a5f7a;border-color:#0a5f7a;color:#fff}
 #cs-story figure.chart.map .mstat{font:600 13px "museo-sans","museo-fallback",Arial,sans-serif;color:#171817}
-#cs-story figure.chart.map .mtip{background:#f1f3f2;color:#263c45;border:0;box-shadow:none;padding:12px 13px;width:min(220px,80vw);font:500 13px/1.35 "museo-sans",Arial,sans-serif}
+#cs-story figure.chart.map .mtip{background:#f1f3f2;color:#263c45;border:0;padding:12px 13px;width:min(220px,80vw);font:500 13px/1.35 "museo-sans",Arial,sans-serif}
 #cs-story figure.chart.map .mtip b{display:block;margin-bottom:7px;color:#00243e;font:600 15px/1.25 "utopia-std-caption","utopia-std",Georgia,serif}
 #cs-story figure.chart.map .mtip .m{color:#263c45;margin:0 0 5px}
 #cs-story figure.chart.map .mtip .k{color:#15171a;font-weight:700;font-variant-numeric:tabular-nums}
@@ -424,7 +424,7 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 
 #cs-story #sb-dots{position:relative}
 #cs-story #sb-dots h3{padding-right:48px}
-#cs-story .sb-replay{position:absolute;top:14px;right:14px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--text-faint);background:var(--surface-page);color:var(--text-strong);display:grid;place-items:center;cursor:pointer;transition:transform .5s ease,background .2s}
+#cs-story .sb-replay{position:absolute;top:14px;right:14px;width:36px;height:36px;min-height:0;padding:0;border:0;background:transparent;color:var(--text-strong);display:grid;place-items:center;cursor:pointer;transition:transform .5s ease,background .2s}
 #cs-story .sb-replay:hover{background:var(--surface-placeholder)}
 #cs-story .sb-replay:active{transform:rotate(-180deg)}
 #cs-story .sb-replay:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
@@ -439,19 +439,19 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 #cs-story .mr .bar{display:block;height:18px}
 #cs-story .sbsub{margin:22px 0 10px;font-weight:600;color:var(--text-strong)}
 #cs-story .ct{width:100%;border-collapse:collapse;font:500 15.5px/1.4 var(--font-heading);color:var(--text-default)}
-#cs-story .ct th{text-align:left;font:600 13px/1.3 var(--font-heading);color:var(--text-muted);padding:0 14px 10px 0;border-bottom:2px solid var(--text-strong);vertical-align:bottom}
+#cs-story .ct th{border-bottom:1px solid var(--text-strong)!important;text-align:left;font:600 13px/1.3 var(--font-heading);color:var(--text-muted);padding:0 14px 10px 0;border-bottom:2px solid var(--text-strong);vertical-align:bottom}
 #cs-story .ct td{padding:12px 14px 12px 0;border-bottom:1px solid var(--surface-sunken);vertical-align:top}
 #cs-story .ct td:first-child{font-weight:700;color:var(--text-strong)}
 #cs-story .ct td.hot{color:var(--color-primary);font-weight:700}
 #cs-story .colhead{display:grid;grid-template-columns:minmax(7em,9.5em) minmax(0,1fr);gap:12px;font:600 13px/1.3 var(--font-heading);color:var(--text-muted);padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid var(--text-strong)}
 #cs-story .col p a{color:var(--color-primary);text-decoration:underline;text-underline-offset:2px}
 #cs-story .card .lbl{display:block;font:600 12px/1.3 var(--font-heading);color:var(--text-muted);margin:10px 0 4px}
-#cs-story .split .bt{width:26px!important;height:70px!important;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 80'%3E%3Cpath d='M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z' fill='%23dfe6ee' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z' fill='%23f7f9fb' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M3.6 42h22.8v16H3.6z' fill='%234f95bc'/%3E%3C/svg%3E") center bottom/contain no-repeat}
+#cs-story .split .bt{width:26px!important;height:70px!important;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 80'%3E%3Cpath d='M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z' fill='%23e3efe8' stroke='%2314513c' stroke-width='1.2'/%3E%3Cpath d='M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z' fill='%23f7faf8' stroke='%2314513c' stroke-width='1.2'/%3E%3Cpath d='M3.6 42h22.8v16H3.6z' fill='%233a9a6e'/%3E%3C/svg%3E") center bottom/contain no-repeat}
 #cs-story .split #sb-nbBottles .bt{width:20px!important;height:54px!important}
-#cs-story .sachets span{width:14px;height:19px;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='1.5' fill='%23ffffff' stroke='%23182c45' stroke-width='1'/%3E%3Cpath d='M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4' stroke='%23a7a7a2' stroke-width='.8'/%3E%3Crect x='4' y='9.5' width='12' height='6' rx='1' fill='%23182c45'/%3E%3C/svg%3E") center/contain no-repeat}
-#cs-story .split .c-legend i,#cs-story .icons .c-legend i{width:10px;height:14px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='1.5' fill='%23ffffff' stroke='%23182c45' stroke-width='1'/%3E%3Cpath d='M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4' stroke='%23a7a7a2' stroke-width='.8'/%3E%3Crect x='4' y='9.5' width='12' height='6' rx='1' fill='%23182c45'/%3E%3C/svg%3E") center/contain no-repeat}
-#cs-story .split .c-legend i.lo,#cs-story .icons .c-legend i.s2{width:8px;height:18px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 80'%3E%3Cpath d='M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z' fill='%23dfe6ee' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z' fill='%23f7f9fb' stroke='%23182c45' stroke-width='1.2'/%3E%3Cpath d='M3.6 42h22.8v16H3.6z' fill='%234f95bc'/%3E%3C/svg%3E") center/contain no-repeat}
-#cs-story #sb-bal .seg,#cs-story .pills .seg{gap:6px!important;display:flex;flex-wrap:wrap}#cs-story #sb-bal .seg button,#cs-story .pills .seg button{font-size:13px;font-weight:600;padding:5px 11px;min-height:30px;border-radius:15px}
+#cs-story .sachets span{width:14px;height:19px;clip-path:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='1.5' fill='%23ffffff' stroke='%2314513c' stroke-width='1'/%3E%3Cpath d='M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4' stroke='%23a7a7a2' stroke-width='.8'/%3E%3Crect x='4' y='9.5' width='12' height='6' rx='1' fill='%2314513c'/%3E%3C/svg%3E") center/contain no-repeat}
+#cs-story .split .c-legend i,#cs-story .icons .c-legend i{width:10px;height:14px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 26'%3E%3Crect x='1' y='1' width='18' height='24' rx='1.5' fill='%23ffffff' stroke='%2314513c' stroke-width='1'/%3E%3Cpath d='M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4' stroke='%23a7a7a2' stroke-width='.8'/%3E%3Crect x='4' y='9.5' width='12' height='6' rx='1' fill='%2314513c'/%3E%3C/svg%3E") center/contain no-repeat}
+#cs-story .split .c-legend i.lo,#cs-story .icons .c-legend i.s2{width:8px;height:18px;vertical-align:-4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 80'%3E%3Cpath d='M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z' fill='%23e3efe8' stroke='%2314513c' stroke-width='1.2'/%3E%3Cpath d='M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z' fill='%23f7faf8' stroke='%2314513c' stroke-width='1.2'/%3E%3Cpath d='M3.6 42h22.8v16H3.6z' fill='%233a9a6e'/%3E%3C/svg%3E") center/contain no-repeat}
+#cs-story #sb-bal .seg,#cs-story .pills .seg{gap:6px!important;display:flex;flex-wrap:wrap}#cs-story #sb-bal .seg button,#cs-story .pills .seg button{font-size:13px;font-weight:600;padding:5px 11px;min-height:30px;}
 @media (max-width:560px){#cs-story #sb-dots svg text[font-size="17"]{font-size:34px!important}#cs-story #sb-dots svg text.dl{font-size:26px!important}}
 @media (max-width:600px){#cs-story .c-foot{flex-direction:column;align-items:flex-start;gap:12px}#cs-story .c-foot .c-src{max-width:none}}
 @media (max-width:560px){#cs-story #sb-bal svg text{font-size:27px!important}#cs-story #sb-bal svg #sb-balG,#cs-story #sb-bal svg text[font-size="16"]{font-size:22px!important}}
@@ -464,17 +464,17 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 #cs-story .sy-img.on{opacity:1;transform:scale(1)}
 #cs-story .sy-shade{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 60%,rgba(0,0,0,.25))}
 #cs-story .sy-track{position:absolute;left:max(4vw,16px);top:24px;margin:0;padding:0;list-style:none;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 8vw)}
-#cs-story .sy-track li{font:600 12px/1 var(--font-heading);color:rgba(255,255,255,.6);background:rgba(0,0,0,.35);padding:6px 9px;border-radius:12px;transition:background .3s,color .3s}
+#cs-story .sy-track li{font:600 12px/1 var(--font-heading);color:rgba(255,255,255,.6);background:rgba(0,0,0,.35);padding:6px 9px;transition:background .3s,color .3s}
 #cs-story .sy-track li.on{color:#fff}
 #cs-story .sy-track li.cur{background:#fff;color:#141414}
 #cs-story .sy-credit{position:absolute;right:max(4vw,16px);bottom:14px;margin:0;font:12px/1.3 var(--font-heading);color:rgba(255,255,255,.75)}
 #cs-story .sy-steps{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:30vh 0 40vh}
 #cs-story .sy-step{min-height:85vh;display:flex;align-items:center;padding:0 max(4vw,16px)}
-#cs-story .sy-card{max-width:560px;background:var(--surface-page);color:var(--text-body);padding:22px 26px 6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#cs-story .sy-card{max-width:560px;background:var(--surface-page);color:var(--text-body);padding:22px 26px 6px;}
 #cs-story .sy-kicker{font:700 12px/1.2 var(--font-heading);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted,#6b6b68);margin:0 0 6px}
 #cs-story .sy-lab{font:700 21px/1.3 var(--font-heading);color:var(--text-strong,#141414);margin:0 0 14px}
 @media (min-width:900px){#cs-story .sy-step{padding-left:8vw}}
-@media (max-width:560px){#cs-story .sy-card{padding:18px 18px 6px}#cs-story .sy-lab{font-size:18px}#cs-story .sy-track li span{display:none}#cs-story .sy-track li{width:22px;height:6px;padding:0;border-radius:3px}#cs-story .sy-step{min-height:95vh}#cs-story .sy-track li.on{background:rgba(255,255,255,.55)}#cs-story .sy-track li.cur{background:#fff}}
+@media (max-width:560px){#cs-story .sy-card{padding:18px 18px 6px}#cs-story .sy-lab{font-size:18px}#cs-story .sy-track li span{display:none}#cs-story .sy-track li{width:22px;height:6px;padding:0;}#cs-story .sy-step{min-height:95vh}#cs-story .sy-track li.on{background:rgba(255,255,255,.55)}#cs-story .sy-track li.cur{background:#fff}}
 @media (prefers-reduced-motion:reduce){#cs-story .sy-img{transition:none;transform:none}}
 
 #cs-story .sy-card p a{color:var(--color-primary);text-decoration:underline;text-underline-offset:2px}
@@ -585,7 +585,8 @@ if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(functi
 <p>Yeamin, who works at SEO Expect Bangladesh Ltd., has never bought a shampoo bottle in his 21 years. For him and his family, mini-packs are more convenient. Many consumers with limited cash make similar choices. Over the past five to ten years, mini-packs have become routine in Bangladesh. <a href="https://esdo.org/plastic-sachet-small-packets-with-huge-environmental-destruction" target="_blank" rel="noopener">ESDO</a> found that 69 percent of respondents regularly bought shampoo sachets, while food packets accounted for the largest share of sachet waste.</p>
 <figure class="photo"><img src="img/mixed-packets.jpg" alt="Detergent pouches, plastic packets and bottles piled at the water&#x27;s edge" loading="lazy"><figcaption>Detergent pouches, packets and bottles in a pile at the water's edge. Photo: Md. Al Amin Tusher</figcaption></figure>
 <figure class="chart">
-<div class="colhead"><span>Product type</span><span>Share of sachet products in surveyed retail shops, Dhaka and Rangpur</span></div>
+<h3>Sachet products in retail shops</h3>
+<p class="c-deck">Share of sachet products in surveyed retail shops in Dhaka and Rangpur, by product type</p>
 <div class="rows">
 <div class="row"><span>Food</span><span class="bar"><b class="hot" style="width:40%"></b></span><span class="val">40%</span></div>
 <div class="row"><span>Cosmetics</span><span class="bar"><b style="width:24%"></b></span><span class="val">24%</span></div>
@@ -605,8 +606,8 @@ if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(functi
 </div>
 <svg viewBox="0 0 680 300" width="100%" role="img" aria-labelledby="sb-balT" style="display:block;margin:14px auto 0;max-height:min(460px,56vh);font-family:var(--font-heading)"><title id="sb-balT">Balance scale comparing one empty 80 ml bottle (17.67 g) with sachets of about 0.5 g each</title>
 <defs>
-<symbol id="sb-sym-sachet" viewBox="0 0 20 26"><rect x="1" y="1" width="18" height="24" rx="1.5" fill="#ffffff" stroke="#182c45" stroke-width="1"/><path d="M3.5 1v4M6 1v4M8.5 1v4M11 1v4M13.5 1v4M16 1v4M3.5 21v4M6 21v4M8.5 21v4M11 21v4M13.5 21v4M16 21v4" stroke="#a7a7a2" stroke-width=".8"/><rect x="4" y="9.5" width="12" height="6" rx="1" fill="currentColor"/></symbol>
-<symbol id="sb-sym-bottle" viewBox="0 0 30 80"><path d="M9 1h12a2 2 0 0 1 2 2v10H7V3a2 2 0 0 1 2-2z" fill="#dfe6ee" stroke="#182c45" stroke-width="1.2"/><path d="M6 14h18q3 0 3 5l1 40q0 18-5 19H7q-5-1-5-19l1-40q0-5 3-5z" fill="#f7f9fb" stroke="#182c45" stroke-width="1.2"/><path d="M3.6 42h22.8v16H3.6z" fill="#4f95bc"/></symbol>
+<symbol id="sb-sym-sachet" viewBox="0 0 92 130"><image href="img/ref-sachet.png" x="0" y="0" width="92" height="130"/><rect x="16" y="50" width="60" height="30" fill="currentColor" opacity=".88"/></symbol>
+<symbol id="sb-sym-bottle" viewBox="0 0 129 360"><image href="img/ref-bottle.png" x="0" y="0" width="129" height="360"/><rect x="9" y="175" width="111" height="80" style="fill:var(--cs-c2)" opacity=".92"/></symbol>
 </defs>
 
 <polygon points="340,96 322,190 358,190" fill="var(--surface-placeholder)"/>
@@ -629,7 +630,6 @@ if(!rm&&'IntersectionObserver' in window){var io=new IntersectionObserver(functi
 <text x="637" y="282" text-anchor="end" fill="var(--text-muted)" font-size="16">35: same plastic</text>
 </svg>
 <input type="range" id="sb-balSl" min="0" max="35" step="1" value="0" aria-label="Number of sachets" style="width:100%;margin:8px 0 4px;accent-color:var(--color-primary)">
-<p id="sb-balMsg" style="margin:6px 0 0;font:500 15px/1.5 var(--font-heading);color:var(--text-default);min-height:46px">Sachets are added one by one, about 0.5 g each.</p>
 <div class="c-foot"><p class="c-src">Source: Netra News weighed an empty 80 ml shampoo bottle with its cap (17.67 g) and a full 5 ml shampoo sachet (5.48 g), both bought in Dhaka, December 2026. Empty sachet weight (about 0.5 g) is estimated by subtracting the shampoo.</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
 <script>
 (function(){var B=17.67,S=0.5,ns='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
@@ -639,7 +639,7 @@ $('sb-balM16').setAttribute('x',x0+15*(w+g)+w/2);
 var tk=document.createElementNS(ns,'line'),tx=x0+16*(w+g)-g/2;tk.setAttribute('x1',tx);tk.setAttribute('x2',tx);tk.setAttribute('y1',218);tk.setAttribute('y2',258);tk.setAttribute('stroke','var(--text-muted)');tk.setAttribute('stroke-dasharray','3 3');row.appendChild(tk);
 function col(i){return i<16?'var(--color-primary)':'var(--cs-c2)'}
 function upd(n){n=+n;sl.value=n;var gr=n*S;
-cells.forEach(function(c,i){c.style.color=i<n?col(i):'#a7a7a2';c.style.opacity=i<n?1:.3});
+cells.forEach(function(c,i){c.style.color=i<n?col(i):'var(--text-faint)';c.style.opacity=i<n?1:.3});
 pile.innerHTML='';for(var i=0;i<n;i++){var p=document.createElementNS(ns,'use');p.setAttribute('href','#sb-sym-sachet');p.setAttribute('x',472+(i%7)*11);p.setAttribute('y',137-Math.floor(i/7)*11);p.setAttribute('width',10);p.setAttribute('height',13);p.style.color=col(i);pile.appendChild(p)}
 var a=-Math.max(-10,Math.min(10,(B-gr)/B*10));beam.style.transform='rotate('+a+'deg)';
 $('sb-balN').textContent=n+(n===1?' sachet':' sachets');$('sb-balG').textContent=n?'about '+(Math.round(gr*10)/10)+' g':'0 g';
@@ -648,7 +648,7 @@ else if(n<16)t=n+(n===1?' sachet holds ':' sachets hold ')+(n*5)+' ml of shampoo
 else if(n===16)t='16 sachets hold the same 80 ml of shampoo as the bottle, with about 8 g of plastic: less than half the bottle\u2019s 17.67 g.';
 else if(n<35)t=n+' sachets: more shampoo than the bottle, and still lighter than it.';
 else t='About 35 empty sachets weigh as much as one empty bottle. By weight, sachets use no more plastic, but they are 35 separate pieces of multilayer film.';
-$('sb-balMsg').textContent=t}
+var _m=$('sb-balMsg');if(_m)_m.textContent=t}
 var timer=null,pb=$('sb-balPlay');function stop(){if(timer){clearInterval(timer);timer=null}pb.textContent='Play';pb.setAttribute('aria-pressed','false')}
 sl.addEventListener('input',function(){stop();upd(sl.value)});
 pb.addEventListener('click',function(){if(timer){stop();return}var n=+sl.value>=35?0:+sl.value,hold=0;pb.textContent='Pause';pb.setAttribute('aria-pressed','true');timer=setInterval(function(){if(n===16&&hold<8){hold++;return}n++;upd(n);if(n>=35)stop()},160)});
@@ -747,6 +747,8 @@ var seen=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 <p>Verification remains a challenge. Door-to-door collection and transportation to secondary transfer stations are largely informal. If companies count plastic collected only after it reaches a transfer station as their EPR contribution, the system could become vulnerable to inflated figures.</p>
 <p>Producer responsibility was already recognised in the Solid Waste Management Rules of 2021. <a href="https://www.worldbank.org/en/news/feature/2021/12/23/meeting-bangladesh-s-plastic-challenge-through-a-multisectoral-approach" target="_blank" rel="noopener">The National Action Plan for Sustainable Plastic Management</a>, prepared with the World Bank in 2021, also set targets based on 2020/21 figures. Its first deadline has passed without a published assessment.</p>
 <figure class="chart">
+<h3>National Action Plan targets</h3>
+<p class="c-deck">Bangladesh's plastics targets and where they stand</p>
 <table class="ct"><thead><tr><th>Deadline</th><th>National Action Plan target</th><th>Status</th></tr></thead><tbody><tr><td>2025</td><td>Recycle 50% of plastics</td><td class="hot">Deadline passed, no published result</td></tr><tr><td>2026</td><td>Phase out 90% of targeted single-use plastics</td><td>Due by the end of this year</td></tr><tr><td>2030</td><td>Cut plastic waste generation by 30%.</td><td>Long-term</td></tr></tbody></table>
 <div class="c-foot"><p class="c-src">Source: National Action Plan for Sustainable Plastic Management, as reported by the World Bank, December 2021</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
 </figure>

@@ -546,10 +546,10 @@ function q(){if(!t){t=1;requestAnimationFrame(upd)}}addEventListener('scroll',q,
 <div class="col" style="margin-top:28px">
 <figure class="chart pills" id="sb-dots">
 <h3>Where Dhaka's plastic waste ends up</h3>
-<p class="c-deck">Share of total. Each square is one kilo out of every 100 kilos.</p>
+<p class="c-deck">Share of total. Each square is one kilo out of every 100 kilos. Tap the box to sort them.</p>
 <p class="c-legend sb-dleg"><span><i style="background:var(--text-faint)"></i>Landfill</span><span><i style="background:var(--cs-c2)"></i>Recycled</span><span><i style="background:var(--color-primary)"></i>Small rivers</span><span><i style="background:var(--color-primary);opacity:.55"></i>Dumped elsewhere</span></p>
 <button type="button" id="sb-dPlay" class="sb-replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<svg viewBox="0 0 680 280" width="100%" role="img" aria-labelledby="sb-dT" style="display:block;margin-top:14px;font-family:var(--font-heading)"><title id="sb-dT">Of every 100 kilos of Dhaka's plastic waste, 48 go to landfill, 37 are recycled, 12 go into small rivers and 3 are dumped elsewhere</title>
+<svg id="sb-dSvg" viewBox="0 0 680 280" width="100%" role="button" tabindex="0" aria-pressed="false" aria-labelledby="sb-dT" style="display:block;margin-top:14px;font-family:var(--font-heading);cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:4px"><title id="sb-dT">Of every 100 kilos of Dhaka's plastic waste, 48 go to landfill, 37 are recycled, 12 go into small rivers and 3 are dumped elsewhere</title>
 <g id="sb-dG"></g>
 <g id="sb-dL" style="transition:opacity .4s"></g>
 </svg>
@@ -571,8 +571,13 @@ function tr(on){dots.forEach(function(d){d.r.style.transition=on?'transform 2.2s
 dots.forEach(function(d){d.dl=(Math.random()*0.9).toFixed(2)});
 function reset(){clearTimeout(tm);tr(false);place('m');L.style.transition='none';L.style.opacity=0;fig.getBoundingClientRect();tr(true)}
 function play(d){reset();tm=setTimeout(function(){place('f')},d)}
-document.getElementById('sb-dPlay').addEventListener('click',function(){play(450)});
-if(rm||!('IntersectionObserver' in window)){tr(false);place('f')}else{reset();var inV=0;new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5&&!inV){inV=1;play(350)}else if(e.intersectionRatio===0&&inV){inV=0;reset()}})},{threshold:[0,.5]}).observe(fig)}
+var sv=document.getElementById('sb-dSvg'),state='m';
+function set(x){state=x;sv.setAttribute('aria-pressed',x==='f'?'true':'false');place(x)}
+function toggle(){set(state==='m'?'f':'m')}
+sv.addEventListener('click',toggle);sv.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+document.getElementById('sb-dPlay').addEventListener('click',function(){set('m')});
+reset();state='m';
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio===0&&state!=='m'){reset();set('m')}})},{threshold:[0]}).observe(fig)}
 })();
 </script>
 </figure>
@@ -626,10 +631,7 @@ if(rm||!('IntersectionObserver' in window)){tr(false);place('f')}else{reset();va
 </div>
 <div class="wide"><figure class="chart" id="sb-bal">
 <h3>One empty bottle weighs as much as about 35 sachets</h3>
-<p class="c-deck">Add sachets one by one and see when they match one empty 80 ml bottle, by shampoo and by plastic.</p>
-<div class="seg" role="group" aria-label="Controls" style="display:flex;flex-wrap:wrap;gap:2px">
-<button type="button" id="sb-balPlay" aria-pressed="false">Play</button><button type="button" id="sb-bal16" aria-pressed="false">16: same shampoo</button><button type="button" id="sb-bal35" aria-pressed="false">35: same plastic</button><button type="button" id="sb-bal0" aria-pressed="false">Reset</button>
-</div>
+<p class="c-deck">Sachets are added one by one until they match one empty 80 ml bottle, by shampoo and by plastic.</p>
 <svg viewBox="0 0 680 300" width="100%" role="img" aria-labelledby="sb-balT" style="display:block;margin:14px auto 0;max-height:min(460px,56vh);font-family:var(--font-heading)"><title id="sb-balT">Balance scale comparing one empty 80 ml bottle (17.67 g) with sachets of about 0.5 g each</title>
 <defs>
 <symbol id="sb-sym-sachet" viewBox="0 0 92 130"><image href="img/ref-sachet.png" x="0" y="0" width="92" height="130"/><rect x="16" y="50" width="60" height="30" fill="currentColor" opacity=".88"/></symbol>
@@ -655,16 +657,15 @@ if(rm||!('IntersectionObserver' in window)){tr(false);place('f')}else{reset();va
 <text id="sb-balM16" x="0" y="282" text-anchor="middle" fill="var(--text-muted)" font-size="16">16: same shampoo</text>
 <text x="637" y="282" text-anchor="end" fill="var(--text-muted)" font-size="16">35: same plastic</text>
 </svg>
-<input type="range" id="sb-balSl" min="0" max="35" step="1" value="0" aria-label="Number of sachets" style="width:100%;margin:8px 0 4px;accent-color:var(--color-primary)">
 <div class="c-foot"><p class="c-src">Source: Netra News weighed an empty 80 ml shampoo bottle with its cap (17.67 g) and a full 5 ml shampoo sachet (4.48 g), both bought in Dhaka, December 2026. Empty sachet weight (about 0.5 g) is a Netra News estimate.</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
 <script>
 (function(){var B=17.67,S=0.5,ns='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
-var sl=$('sb-balSl'),row=$('sb-balRow'),pile=$('sb-pile'),beam=$('sb-beam'),cells=[],x0=42,w=14,g=3;
+var row=$('sb-balRow'),pile=$('sb-pile'),beam=$('sb-beam'),cells=[],x0=42,w=14,g=3;
 for(var i=0;i<35;i++){var r=document.createElementNS(ns,'use');r.setAttribute('href','#sb-sym-sachet');r.setAttribute('x',x0+i*(w+g));r.setAttribute('y',224);r.setAttribute('width',w);r.setAttribute('height',28);r.style.transition='opacity .2s';row.appendChild(r);cells.push(r)}
 $('sb-balM16').setAttribute('x',x0+15*(w+g)+w/2);
 var tk=document.createElementNS(ns,'line'),tx=x0+16*(w+g)-g/2;tk.setAttribute('x1',tx);tk.setAttribute('x2',tx);tk.setAttribute('y1',218);tk.setAttribute('y2',258);tk.setAttribute('stroke','var(--text-muted)');tk.setAttribute('stroke-dasharray','3 3');row.appendChild(tk);
 function col(i){return i<16?'var(--color-primary)':'var(--cs-c2)'}
-function upd(n){n=+n;sl.value=n;var gr=n*S;
+function upd(n){n=+n;var gr=n*S;
 cells.forEach(function(c,i){c.style.color=i<n?col(i):'var(--text-faint)';c.style.opacity=i<n?1:.3});
 pile.innerHTML='';for(var i=0;i<n;i++){var p=document.createElementNS(ns,'use');p.setAttribute('href','#sb-sym-sachet');p.setAttribute('x',472+(i%7)*11);p.setAttribute('y',137-Math.floor(i/7)*11);p.setAttribute('width',10);p.setAttribute('height',13);p.style.color=col(i);pile.appendChild(p)}
 var a=-Math.max(-10,Math.min(10,(B-gr)/B*10));beam.style.transform='rotate('+a+'deg)';
@@ -675,12 +676,12 @@ else if(n===16)t='16 sachets hold the same 80 ml of shampoo as the bottle, with 
 else if(n<35)t=n+' sachets: more shampoo than the bottle, and still lighter than it.';
 else t='About 35 empty sachets weigh as much as one empty bottle. By weight, sachets use no more plastic, but they are 35 separate pieces of multilayer film.';
 var _m=$('sb-balMsg');if(_m)_m.textContent=t}
-var timer=null,pb=$('sb-balPlay');function stop(){if(timer){clearInterval(timer);timer=null}pb.textContent='Play';pb.setAttribute('aria-pressed','false')}
-sl.addEventListener('input',function(){stop();upd(sl.value)});
-pb.addEventListener('click',function(){if(timer){stop();return}var n=+sl.value>=35?0:+sl.value,hold=0;pb.textContent='Pause';pb.setAttribute('aria-pressed','true');timer=setInterval(function(){if(n===16&&hold<8){hold++;return}n++;upd(n);if(n>=35)stop()},160)});
-$('sb-bal16').addEventListener('click',function(){stop();upd(16)});$('sb-bal35').addEventListener('click',function(){stop();upd(35)});$('sb-bal0').addEventListener('click',function(){stop();upd(0)});
+var timer=null,n=0,hold=0;function stop(){if(timer){clearInterval(timer);timer=null}}
+function step(){if(n===16&&hold<8){hold++;return}if(n>=35){if(hold<22){hold++;return}n=0;hold=0;upd(0);return}if(n===0&&hold<4){hold++;return}if(n===0||n===16)hold=0;n++;upd(n)}
+function start(){if(timer)return;n=0;hold=0;upd(0);timer=setInterval(step,160)}
 upd(0);
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,st=null;if(rm){upd(35)}else if('IntersectionObserver' in window){var inV=0;new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5&&!inV){inV=1;stop();upd(0);clearTimeout(st);st=setTimeout(function(){if(!timer)pb.click()},300)}else if(e.intersectionRatio===0&&inV){inV=0;clearTimeout(st);stop();upd(0)}})},{threshold:[0,.5]}).observe($('sb-bal'))}})();
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){upd(35)}else if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.3)start();else if(e.intersectionRatio===0){stop();upd(0)}})},{threshold:[0,.3]}).observe($('sb-bal'))}else start();
+})();
 </script>
 </figure></div>
 

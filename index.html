@@ -536,7 +536,6 @@ html.dark-mode #cs-story .map{--m-c:#6ea8d8;--m-bg:#151719;--m-zero:#2b2f33}
 #cs-story .sb-replay:hover{background:var(--surface-placeholder)}
 #cs-story .sb-replay:active{transform:rotate(-180deg)}
 #cs-story .sb-replay:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
-#cs-story .qc::before{content:none;display:none}
 #cs-story .trio{margin:0;align-items:stretch}
 #cs-story .trio .card{padding:20px 20px 16px}
 #cs-story .tq{font:700 15px/1.3 var(--font-heading);color:var(--text-strong);margin:0 0 14px}
@@ -673,12 +672,12 @@ var gi=k,gx=265+(gi%10)*C,gy=42+Math.floor(gi/10)*C;dots.push({r:r,f:[fx,fy],m:[
 var order=dots.map(function(_,i){return i}).sort(function(){return Math.random()-.5});order.forEach(function(o,i){dots[o].m=[265+(i%10)*C,42+Math.floor(i/10)*C]});
 bins.forEach(function(b,bi){var t=document.createElementNS(ns,'text');t.setAttribute('x',cx[bi]);t.setAttribute('y',232);t.setAttribute('text-anchor','middle');t.setAttribute('fill','var(--text-strong)');t.setAttribute('font-size','17');t.setAttribute('font-weight','650');t.textContent=b[1]+'%';L.appendChild(t);
 var parts=b[0]==='Dumped elsewhere'?['Dumped','elsewhere']:[b[0]];parts.forEach(function(w,wi){var u=document.createElementNS(ns,'text');u.setAttribute('x',cx[bi]);u.setAttribute('y',254+wi*20);u.setAttribute('text-anchor','middle');u.setAttribute('fill','var(--text-muted)');u.setAttribute('font-size','14');u.setAttribute('class','dl');u.textContent=w;L.appendChild(u)})});
-var leg=document.querySelector('#sb-dots .sb-dleg');if(leg){leg.style.overflow='hidden';leg.style.transition='opacity .35s ease, max-height .6s ease .15s, margin .6s ease .15s';leg.style.maxHeight='80px'}
-function place(s){dots.forEach(function(d){var p=d[s];d.r.style.transform='translate('+p[0]+'px,'+p[1]+'px)'});L.style.opacity=s==='f'?1:0;if(leg){var on=s==='m';leg.style.opacity=on?1:0;leg.style.maxHeight=on?'80px':'0px';leg.style.marginTop=on?'':'0px';leg.style.marginBottom=on?'':'0px'}}
+var leg=document.querySelector('#sb-dots .sb-dleg');if(leg){leg.style.overflow='hidden';leg.style.transition='opacity .6s ease, max-height 1.2s ease .3s, margin 1.2s ease .3s';leg.style.maxHeight='80px'}
+function place(s){dots.forEach(function(d){var p=d[s];d.r.style.transform='translate('+p[0]+'px,'+p[1]+'px)'});L.style.transition='opacity .6s ease';L.style.transitionDelay=s==='f'?'2.1s':'0s';L.style.opacity=s==='f'?1:0;if(leg){var on=s==='m';leg.style.opacity=on?1:0;leg.style.maxHeight=on?'80px':'0px';leg.style.marginTop=on?'':'0px';leg.style.marginBottom=on?'':'0px'}}
 var fig=document.getElementById('sb-dots'),tm=null,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tr(on){dots.forEach(function(d){d.r.style.transition=on?'transform 1.1s cubic-bezier(.4,0,.2,1) '+d.dl+'s':'none'});if(leg)leg.style.transition=on?'opacity .35s ease, max-height .6s ease .15s, margin .6s ease .15s':'none'}
-dots.forEach(function(d){d.dl=(Math.random()*0.45).toFixed(2)});
-function reset(){clearTimeout(tm);tr(false);place('m');fig.getBoundingClientRect();tr(true)}
+function tr(on){dots.forEach(function(d){d.r.style.transition=on?'transform 2.2s cubic-bezier(.45,0,.2,1) '+d.dl+'s':'none'});if(leg)leg.style.transition=on?'opacity .6s ease, max-height 1.2s ease .3s, margin 1.2s ease .3s':'none'}
+dots.forEach(function(d){d.dl=(Math.random()*0.9).toFixed(2)});
+function reset(){clearTimeout(tm);tr(false);place('m');L.style.transition='none';L.style.opacity=0;fig.getBoundingClientRect();tr(true)}
 function play(d){reset();tm=setTimeout(function(){place('f')},d)}
 document.getElementById('sb-dPlay').addEventListener('click',function(){play(450)});
 if(rm||!('IntersectionObserver' in window)){tr(false);place('f')}else{reset();var inV=0;new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.5&&!inV){inV=1;play(350)}else if(e.intersectionRatio===0&&inV){inV=0;reset()}})},{threshold:[0,.5]}).observe(fig)}
@@ -730,7 +729,7 @@ if(rm||!('IntersectionObserver' in window)){tr(false);place('f')}else{reset();va
 <!-- ===== END NETRA EMBED SWAP 2 ===== -->
 <div class="col">
 <p>Manufacturers defend small packaging on affordability grounds and say it helps protect food in Bangladesh's humid climate. But affordability does not resolve the disposal problem.</p>
-<p>Netra News weighed an empty 80 ml shampoo bottle with a digital micro scale, including its cap, purchased in Dhaka. It weighed 17.67 grams. A full five-millilitre sachet weighed 5.48 grams; the empty packet weighs approximately half a gram, according to our estimate. As we were not able to measure the weight in an airtight environment. The bottle's contents would fill 16 sachets, containing about 8 grams of plastic in total.</p>
+<p>Netra News weighed an empty 80 ml shampoo bottle with a digital micro scale, including its cap, purchased in Dhaka. It weighed 17.67 grams. A full five-millilitre sachet weighed 4.48 grams; the empty packet weighs approximately half a gram, according to our estimate. As we were not able to measure the weight in an airtight environment. The bottle's contents would fill 16 sachets, containing about 8 grams of plastic in total.</p>
 <p>By weight, sachets therefore use less plastic than an equivalent bottle. The difference is that a bottle is one piece of a single type of plastic, while 16 sachets are separate pieces of multilayer film that are rarely collected or recycled.</p>
 </div>
 <div class="wide"><figure class="chart" id="sb-bal">
@@ -765,7 +764,7 @@ if(rm||!('IntersectionObserver' in window)){tr(false);place('f')}else{reset();va
 <text x="637" y="282" text-anchor="end" fill="var(--text-muted)" font-size="16">35: same plastic</text>
 </svg>
 <input type="range" id="sb-balSl" min="0" max="35" step="1" value="0" aria-label="Number of sachets" style="width:100%;margin:8px 0 4px;accent-color:var(--color-primary)">
-<div class="c-foot"><p class="c-src">Source: Netra News weighed an empty 80 ml shampoo bottle with its cap (17.67 g) and a full 5 ml shampoo sachet (5.48 g), both bought in Dhaka, December 2026. Empty sachet weight (about 0.5 g) is estimated by subtracting the shampoo.</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
+<div class="c-foot"><p class="c-src">Source: Netra News weighed an empty 80 ml shampoo bottle with its cap (17.67 g) and a full 5 ml shampoo sachet (4.48 g), both bought in Dhaka, December 2026. Empty sachet weight (about 0.5 g) is a Netra News estimate.</p><img class="c-logo lt" src="img/netra-logo.png" alt="Netra News"><img class="c-logo dk" src="img/netra-logo-dark.png" alt="Netra News"></div>
 <script>
 (function(){var B=17.67,S=0.5,ns='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
 var sl=$('sb-balSl'),row=$('sb-balRow'),pile=$('sb-pile'),beam=$('sb-beam'),cells=[],x0=42,w=14,g=3;
@@ -830,7 +829,7 @@ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 <p>Dr. Ahmad Kamruzzaman Majumder, a professor of environmental science at Stamford University Bangladesh, says domestic recycling could also reduce Bangladesh's dependence on imported raw plastic materials and save foreign currency.</p>
 <p>“The challenge is that not every plastic product can be recycled,” he says. “People think every plastic can be recycled if we want to, but in practice that is expensive.”</p>
 </div>
-<div class="col"><div class="qc"><p class="qc-q">“Because its recycling value is low, no collection system has grown up around it.”</p><p class="qc-by">Fahim Uddin Shuvo<span>Founder and managing director, Garbageman</span></p></div></div>
+<div class="col"><div class="qc"><p class="qc-q">Because its recycling value is low, no collection system has grown up around it.</p><p class="qc-by">Fahim Uddin Shuvo<span>Founder and managing director, Garbageman</span></p></div></div>
 </section>
 <section class="chap" id="sb-companies">
 <div class="col">
@@ -844,7 +843,7 @@ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 <p>Mridha argued that discontinuing mini-packs would disproportionately affect low-income consumers, including students and day labourers who can afford a sachet of sauce with a singara but not a full bottle. It would also affect factory jobs and tomato farmers supplying the industry.</p>
 <p>“At present, there is no equally practical and affordable alternative that can serve this consumer segment,” he wrote, arguing that the priority should be collection, recycling and effective EPR.</p>
 </div>
-<div class="col"><div class="qc"><p class="qc-q">“and most importantly, we will be blamed a little less.”</p><p class="qc-by">Shamim Ahmed<span>President, BPGMEA</span></p></div></div>
+<div class="col"><div class="qc"><p class="qc-q">we will be blamed a little less.</p><p class="qc-by">Shamim Ahmed<span>President, BPGMEA</span></p></div></div>
 <div class="col">
 <p>The Bangladesh Plastic Goods Manufacturers and Exporters Association (BPGMEA) also supports EPR. Its president, Shamim Ahmed, says proper implementation could bring plastic waste under control, “and most importantly, we will be blamed a little less.”</p>
 <p>Ahmed says his members manufacture packaging according to customers' orders, printing rolls of film that customers cut into different sizes. “Whoever gives me an order, I will make that,” he says.</p>
@@ -880,7 +879,7 @@ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 <div class="col">
 <div class="chap-head"><h2>The solution</h2></div>
 </div>
-<div class="col"><div class="qc"><p class="qc-q">“If a company produces 10,000 tonnes of plastic, randomly takes back 10,000 tonnes from anywhere in the market and says it has taken back its own goods, that will not do,” he says.</p><p class="qc-by">Dr. Ahmad Kamruzzaman Majumder<span>Professor of environmental science, Stamford University Bangladesh</span></p></div></div>
+<div class="col"><div class="qc"><p class="qc-q">If a company produces 10,000 tonnes of plastic, randomly takes back 10,000 tonnes from anywhere in the market and says it has taken back its own goods, that will not do.</p><p class="qc-by">Dr. Ahmad Kamruzzaman Majumder<span>Professor of environmental science, Stamford University Bangladesh</span></p></div></div>
 <div class="col">
 <p>On 13 August 2026, the Ministry of Environment, Forest and Climate Change gazetted the Extended Producer Responsibility (EPR) Guidelines on Plastic Waste Management, 2026. The guidelines divide plastic into five categories, explicitly placing mini-packs under flexible plastic alongside films, wrappers, laminates and multilayer packaging. The Department of Environment (DoE) plans to bring companies into the system in phases.</p>
 <p>Orphan plastic, such as wrappers on individual buns sold at roadside shops, is harder to trace to manufacturers. Some large brands already operate voluntary collection schemes with informal collectors. Shuvo questions whether these arrangements amount to genuine producer responsibility.</p>
@@ -909,7 +908,7 @@ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 </figure>
 </div>
 <!-- ===== END NETRA EMBED SWAP 4 ===== -->
-<div class="col"><div class="qc"><p class="qc-q">“A good document can be called a success only when it is implemented well in the field,” he says. “Otherwise, it is just like a good book sitting in a showcase.”</p><p class="qc-by">Dr. Abdullah Al Mamun<span>Deputy director, Department of Environment</span></p></div></div>
+<div class="col"><div class="qc"><p class="qc-q">But after two years, we will not be a supporter anymore.</p><p class="qc-by">Dr. Abdullah Al Mamun<span>Deputy director, Department of Environment</span></p></div></div>
 <div class="col">
 <p>For Kamruzzaman, financial incentives could encourage returns. Bangladesh once operated a deposit system for glass soft-drink bottles, with customers receiving their deposits back when they returned the bottles. He suggests applying the same principle to plastic: charge Tk 12 for a Tk 10 product and refund Tk 2 when the packaging is returned. He also wants producers to compensate for packaging they fail to recover and suggests refillable shampoo and cream bottles as alternatives to disposable pouches.</p>
 <p>More than three months after the guidelines were gazetted, implementation was still being developed. Mamun says the DoE has sought the Finance Ministry's clearance on registration and renewal fees and is considering a dedicated EPR cell. It is preparing a list of large brand owners for initial registration, but staff shortages remain a major obstacle.</p>
@@ -919,7 +918,7 @@ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 <p><a href="https://hdl.handle.net/10986/42606" target="_blank" rel="noopener">The World Bank's 2024 report on EPR for Bangladesh</a> recommended prioritising multilayer plastics but warned that formalising collection could marginalise informal waste pickers, who do much of the work today.</p>
 <p>For Asma, her son and Mubarak, a new collection system could make collecting mini-packets economically worthwhile. Rahima and Shiuli already handle those that reach the sorting yards, washing, cutting and drying them by hand.</p>
 <p>These workers are part of the collection chain that EPR is supposed to strengthen. If companies establish formal systems without involving them, however, those who have long handled the country's plastic waste could lose their livelihoods.</p>
-<p>Manufacturers earn money when mini-packs are sold. Once empty, much of the cost falls on collectors, sorters, sanitation workers and the public. Whether the new guidelines change that arrangement will depend not on what the policy promises, but on what happens on Dhaka's streets, at scrap shops and along the Buriganga.</p>
+<p>Manufacturers earn money when mini-packs are sold. Once empty, much of the cost falls on collectors, sorters, sanitation workers and the public. Whether the new guidelines change that arrangement will depend not on what the policy promises, but on what happens on Dhaka's streets, at scrap shops and along the Buriganga. <span class="end-mark" aria-hidden="true">●</span></p>
 </div>
 </section>
 <div class="col" style="padding-top:28px"><p><em>This story was produced with the support from Internews’ Earth Journalism Network.</em></p></div>
